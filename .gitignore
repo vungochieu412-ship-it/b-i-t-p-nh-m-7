@@ -1,0 +1,58 @@
+# ==========================================
+# Web / Node.js / Next.js / Vite / Vercel
+# ==========================================
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Environment & Secrets (giữ lại file mẫu .env.example)
+.env
+.env*
+!.env.example
+
+# ==========================================
+# Python / AI Agent
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ==========================================
+# OS, IDE, Logs, Backups & Heavy Local Archives
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.zip
+*.bak*
+*.backup*
+*backup*
+scratch/
+.system_generated/
+
+# Model AI & tài nguyên dựng 3D thô cục bộ (>50MB, không cần đẩy lên GitHub)
+web/tools/models/
+web/assets/references/
+web/assets/models/ai-raw/
+web/assets/shoes/cutout-hd/
+doc_page.html

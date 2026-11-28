@@ -1,0 +1,15 @@
+{
+  "name": "preda-kicks",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "preview:3d": "node tools/serve-3d-preview.cjs"
+  },
+  "dependencies": {
+    "@n8n/chat": "^1.48.6",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.1"
+  }
+}

@@ -1,0 +1,58 @@
+#modal3DStageWrapper { --viewer-ink: #1f2937; --viewer-muted: #475569; --viewer-border: #d7dde4; color: var(--viewer-ink); }
+#modal3DStageWrapper [hidden] { display: none !important; }
+#modal3DStage { display: block; position: relative; min-height: 420px; height: min(56vw, 470px); border: 1px solid var(--viewer-border); border-radius: 20px; background: radial-gradient(ellipse at 50% 40%, #fff, #eef1f5); overflow: hidden; cursor: default; }
+#preda3DModelHost { position: absolute; inset: 0; }
+#modal3DViewer { display: block; width: 100%; height: 100%; --poster-color: transparent; touch-action: none; }
+#preda3DEmpty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 24px; text-align: center; gap: 9px; }
+#preda3DPoster { display: block; width: min(82%, 380px); height: 190px; object-fit: contain; filter: drop-shadow(0 14px 12px #17233b20); transform: none; animation: none; }
+#preda3DStatusTitle { font-size: 17px; line-height: 1.4; margin: 0; }
+#preda3DStatusText { font-size: 14px; line-height: 1.5; max-width: 390px; margin: 0; color: var(--viewer-muted); }
+#preda3DProgress { width: 160px; height: 6px; accent-color: #244ec8; }
+.preda-3d-message-actions, .preda-3d-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+#modal3DStageWrapper button, .preda-3d-import-label { min-height: 44px; border-radius: 10px; padding: 9px 13px; cursor: pointer; font: inherit; font-size: 13px; border: 1px solid var(--viewer-border); background: #fff; color: var(--viewer-ink); }
+#modal3DStageWrapper button:hover:not(:disabled), .preda-3d-import-label:hover { border-color: #3457ca; background: #f1f4ff; }
+#modal3DStageWrapper button:disabled, #modal3DStageWrapper input:disabled { opacity: .45; cursor: not-allowed; }
+#modal3DStageWrapper :focus-visible { outline: 3px solid #3457ca; outline-offset: 3px; }
+#modal3DStageWrapper button.active { background: #26364d; color: #fff; }
+#preda3DPreviewBadge { position: absolute; z-index: 2; top: 12px; left: 12px; right: 12px; text-align: center; padding: 8px 12px; border-radius: 8px; background: #ffefd1; color: #603f0c; font-size: 12px; pointer-events: none; }
+#preda3DPreviewBadge[data-kind="generated"] { right: auto; max-width: calc(100% - 24px); text-align: left; padding: 6px 10px; background: #ffffffe6; color: #334155; border: 1px solid var(--viewer-border); font-size: 11px; letter-spacing: .01em; }
+#modal3DStageWrapper .stage-3d-controls { gap: 8px; display: flex; flex-wrap: wrap; padding: 12px 0 0; justify-content: center; }
+#modal3DStageWrapper .stage-3d-controls .btn-angle-3d { flex: 1 1 100px; min-width: 0; white-space: normal; height: auto; }
+#modal3DStageWrapper:not([data-model-state="ready"]) .stage-3d-controls,
+#modal3DStageWrapper:not([data-model-state="ready"]) .preda-3d-toolbar,
+#modal3DStageWrapper:not([data-model-state="ready"]) .preda-3d-axes,
+#modal3DStageWrapper:not([data-model-state="ready"]) #preda3DHelp { display: none; }
+.preda-3d-toolbar { margin-top: 8px; }
+.preda-3d-axes { display: grid; gap: 7px; padding: 12px 14px; margin: 12px 0 0; border: 1px solid var(--viewer-border); border-radius: 12px; }
+.preda-3d-axes legend { font-size: 13px; padding: 0 6px; }
+.preda-3d-axes label { display: grid; grid-template-columns: 65px minmax(0, 1fr) 48px; gap: 12px; align-items: center; font-size: 13px; }
+.preda-3d-axes input { width: 100%; height: 28px; margin: 0; accent-color: #3457ca; }
+.preda-3d-axes output { text-align: right; font-variant-numeric: tabular-nums; }
+#preda3DHelp { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--viewer-muted); text-align: center; }
+#stage3DHud { position: static; transform: none; margin-top: 12px; padding: 10px 14px; width: 100%; background: #f3f5f8; border: 1px solid var(--viewer-border); box-shadow: none; border-radius: 12px; }
+#stage3DHud .stage-3d-hud-content { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+#hudBadge { color: var(--viewer-ink); background: transparent; font-size: 11px; }
+#hudText { color: var(--viewer-muted); font-size: 13px; white-space: normal; }
+#preda3DPreviewTools { margin-top: 14px; padding: 14px; border: 1px dashed #9cacc4; border-radius: 12px; font-size: 13px; }
+#preda3DPreviewTools code { overflow-wrap: anywhere; }
+#preda3DPreviewTools summary { cursor: pointer; min-height: 32px; }
+#preda3DPreviewTools p { margin: 8px 0 12px; line-height: 1.5; }
+#preda3DImport { max-width: 100%; padding: 8px 0; }
+@media (max-width: 760px) {
+    #quickOrderModal .modal-body-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    #quickOrderModal .modal-gallery { padding: 62px 16px 20px; border-right: 0; }
+    #quickOrderModal .view-mode-switcher { width: 100%; }
+    #quickOrderModal .view-mode-btn { padding: 12px 8px; font-size: 12px; }
+    #quickOrderModal .modal-close-btn { width: 44px; height: 44px; }
+    /* thấp hơn trên điện thoại để giá và chọn size hiện sớm hơn; giày vẫn chiếm ~80% bề ngang khung */
+    #modal3DStage { height: clamp(280px, 82vw, 340px); min-height: 280px; }
+    #preda3DEmpty { padding: 18px; }
+    #preda3DPoster { height: 160px; }
+    /* "Tự xoay 360°" chiếm cả hàng, 4 góc nhìn một hàng (trước đây xếp 4 + 1 lẻ) */
+    #modal3DStageWrapper .stage-3d-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #modal3DStageWrapper .btn-angle-3d { font-size: 12px; padding: 8px 4px; }
+    #modal3DStageWrapper #btnAutoRotate3D { grid-column: 1 / -1; }
+    #modal3DStageWrapper .preda-3d-toolbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #modal3DStageWrapper .preda-3d-toolbar button { padding: 9px 6px; }
+    .preda-3d-axes label { grid-template-columns: 58px minmax(0, 1fr) 44px; gap: 8px; }
+}

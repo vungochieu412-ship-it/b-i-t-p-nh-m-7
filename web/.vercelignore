@@ -1,0 +1,40 @@
+# Chỉ đưa lên Vercel phần trang web cần. Dữ liệu dựng 3D, công cụ, bản sao lưu và tài liệu nội bộ giữ trên máy.
+
+# Bí mật / cấu hình máy
+.env
+.env*
+.vscode/
+
+# Môi trường & công cụ (trang web không dùng khi chạy)
+.venv/
+venv/
+node_modules/
+__pycache__/
+executive-ai-assistant/
+executive-assistant-app/
+n8n-executive-agent/
+social-media-agent-app/
+output/
+.agents/
+# package.json được giữ để Vercel cài đặt serverless dependencies
+package-lock.json
+tools/
+scratch/
+blender/
+.system_generated/
+
+# Dữ liệu dựng mô hình 3D (2,7 GB ảnh tham chiếu, lưới AI thô, ảnh làm nét chỉ dùng khi dựng)
+assets/references/
+assets/models/ai-raw/
+assets/shoes/cutout-hd/
+
+# Tài liệu nội bộ, bản sao lưu, nhật ký, file nén gốc
+*.md
+*.log
+*.zip
+*.bak*
+*.backup*
+*backup*
+
+# index.html là bản cũ chưa có bộ xem 3D; trang gốc "/" hiển thị PREDA-KICKS-GUI-BAN-BE_3.html (xem vercel.json)
+/index.html

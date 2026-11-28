@@ -1,0 +1,274 @@
+/* ==========================================================================
+   PREDA KICKS × @n8n/chat — SPORTY BASKETBALL THEME OVERRIDES
+   Đồng bộ 100% với Design System của Preda Kicks:
+   - Accent: #ff5414 (var(--accent-color)) / Gradient #ff5414 -> #ff7c33
+   - Charcoal Surface: #111215 (var(--text-primary))
+   - Warm Court Canvas: #fbf9f5 (var(--bg-canvas))
+   - Fonts: 'Unbounded' (Heading) & 'Be Vietnam Pro' (Body)
+   ========================================================================== */
+
+:root {
+    /* 1. Brand & Core Colors (Hỗ trợ cả tên biến chuẩn @n8n/chat và alias) */
+    --chat--color--primary: var(--accent-color, #ff5414);
+    --chat--color-primary: var(--accent-color, #ff5414);
+    --chat--color--primary-shade-50: #e0450e;
+    --chat--color--primary--shade-100: #c73a09;
+    --chat--color--secondary: var(--accent-color, #ff5414);
+    --chat--color-secondary-shade-50: #e0450e;
+
+    --chat--color-white: #ffffff;
+    --chat--color-light: var(--bg-canvas, #fbf9f5);
+    --chat--color-light-shade-50: var(--border-subtle, #e7e5dc);
+    --chat--color-light-shade-100: #d6d3c7;
+    --chat--color-medium: #8e94a5;
+    --chat--color-dark: var(--text-primary, #111215);
+    --chat--color-disabled: #c5c8d4;
+    --chat--color-typing: var(--accent-color, #ff5414);
+
+    /* 2. Typography & Base Layout */
+    --chat--spacing: 1rem;
+    --chat--border-radius: 16px;
+    --chat--transition-duration: 0.22s;
+    --chat--font-family: var(--font-body, 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif);
+    --chat--font-family--monospace: var(--font-mono, 'JetBrains Mono', monospace);
+
+    /* 3. Floating Window & Stacking Layer (z-index)
+       - Cao hơn nội dung trang, 3D Hero (<=30), Floating Analytics (990),
+         Mobile Sticky Bottom Bar (999) và Sticky Navbar (1000).
+       - Thấp hơn Product/Order Modal (2000), Toast (3000), Wishlist Drawer (10000)
+         và AI Invoice/Admin Modal (99999) để không che nút đặt hàng/thanh toán. */
+    --chat--window--width: 390px;
+    --chat--window--height: 580px;
+    --chat--window--bottom: 24px;
+    --chat--window--right: 24px;
+    --chat--window--z-index: 1500;
+    --chat--window--border: 1.5px solid rgba(17, 18, 21, 0.12);
+    --chat--window--border-radius: 20px;
+    --chat--window--margin-bottom: 14px;
+
+    /* 4. Header — Phong cách thể thao mạnh mẽ */
+    --chat--header-height: auto;
+    --chat--header--padding: 16px 20px;
+    --chat--header--background: linear-gradient(135deg, #111215 0%, #1e2028 100%);
+    --chat--header--color: #ffffff;
+    --chat--header--border-bottom: 2px solid var(--accent-color, #ff5414);
+    --chat--heading--font-size: 1.08rem;
+    --chat--subtitle--font-size: 0.8rem;
+    --chat--subtitle--line-height: 1.45;
+    --chat--close--button--color-hover: var(--accent-color, #ff5414);
+
+    /* 5. Chat Body & Messages */
+    --chat--body--background: var(--bg-canvas, #fbf9f5);
+    --chat--footer--background: #ffffff;
+    --chat--footer--color: var(--text-secondary, #585c6b);
+    --chat--footer--border-top: 1px solid var(--border-subtle, #e7e5dc);
+
+    --chat--messages-list--padding: 16px;
+    --chat--message--font-size: 0.92rem;
+    --chat--message--padding: 12px 15px;
+    --chat--message--border-radius: 16px;
+    --chat--message-line-height: 1.55;
+    --chat--message--margin-bottom: 10px;
+
+    --chat--message--bot--background: #ffffff;
+    --chat--message--bot--color: var(--text-primary, #111215);
+    --chat--message--bot--border: 1px solid var(--border-subtle, #e7e5dc);
+
+    --chat--message--user--background: var(--accent-color, #ff5414);
+    --chat--message--user--color: #ffffff;
+    --chat--message--user--border: none;
+
+    /* 6. Floating Toggle Bubble */
+    --chat--toggle--size: 60px;
+    --chat--toggle--width: var(--chat--toggle--size);
+    --chat--toggle--height: var(--chat--toggle--size);
+    --chat--toggle--border-radius: 50%;
+    --chat--toggle--background: var(--accent-color, #ff5414);
+    --chat--toggle--hover--background: #e0450e;
+    --chat--toggle--active--background: #c73a09;
+    --chat--toggle--color: #ffffff;
+
+    /* 7. Input Area & Action Buttons */
+    --chat--textarea--height: 48px;
+    --chat--input--font-size: 0.92rem;
+    --chat--input--padding: 12px 14px;
+    --chat--input--background: #ffffff;
+    --chat--input--text-color: var(--text-primary, #111215);
+    --chat--input--container--background: #ffffff;
+    --chat--input--container--border: 1px solid var(--border-subtle, #e7e5dc);
+    --chat--input--container--border-radius: 14px;
+    --chat--input--container--padding: 4px 6px;
+    --chat--input--button--border-radius: 12px;
+
+    --chat--input--send--button--background: var(--accent-color, #ff5414);
+    --chat--input--send--button--color: #ffffff;
+    --chat--input--send--button--background-hover: #e0450e;
+    --chat--input--send--button--color-hover: #ffffff;
+
+    --chat--button--border-radius: 999px;
+    --chat--button--background--primary: var(--accent-color, #ff5414);
+    --chat--button--background--primary--hover: #e0450e;
+    --chat--button--color--primary: #ffffff;
+}
+
+/* Tinh chỉnh chi tiết UI/UX phong cách bóng rổ Preda Kicks */
+#n8n-chat .chat-window-wrapper {
+    z-index: var(--chat--window--z-index, 1500);
+}
+
+#n8n-chat .chat-window {
+    box-shadow: 0 24px 54px -12px rgba(17, 18, 21, 0.28), 0 0 0 1px rgba(17, 18, 21, 0.06);
+}
+
+#n8n-chat .chat-layout .chat-header {
+    gap: 6px;
+    position: relative;
+}
+
+#n8n-chat .chat-layout .chat-header h1 {
+    font-family: var(--font-heading, 'Unbounded', sans-serif);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+#n8n-chat .chat-layout .chat-header p {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 500;
+    margin: 0;
+}
+
+#n8n-chat .chat-close-button {
+    color: rgba(255, 255, 255, 0.78);
+    padding: 4px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#n8n-chat .chat-close-button:hover {
+    color: #ffffff;
+    background: rgba(255, 84, 20, 0.25);
+}
+
+#n8n-chat .chat-window-wrapper .chat-window-toggle {
+    background: var(--accent-gradient, linear-gradient(135deg, #ff5414 0%, #ff7c33 100%));
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 28px rgba(255, 84, 20, 0.4), 0 4px 12px rgba(17, 18, 21, 0.18);
+}
+
+#n8n-chat .chat-window-wrapper .chat-window-toggle:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 16px 34px rgba(255, 84, 20, 0.52), 0 6px 14px rgba(17, 18, 21, 0.22);
+}
+
+#n8n-chat .chat-message.chat-message-from-bot:not(.chat-message-transparent) {
+    box-shadow: 0 3px 12px rgba(17, 18, 21, 0.04);
+    max-width: 94%;
+}
+
+/* Định dạng Markdown tách bạch rõ ràng từng lựa chọn sản phẩm trong khung chat */
+#n8n-chat .chat-message-from-bot .chat-message-markdown p,
+#n8n-chat .chat-message-from-bot .n8n-markdown p {
+    margin: 0 0 8px 0;
+    line-height: 1.55;
+}
+
+#n8n-chat .chat-message-from-bot .chat-message-markdown p:last-child,
+#n8n-chat .chat-message-from-bot .n8n-markdown p:last-child {
+    margin-bottom: 0;
+}
+
+#n8n-chat .chat-message-from-bot .chat-message-markdown hr,
+#n8n-chat .chat-message-from-bot .n8n-markdown hr {
+    border: none;
+    border-top: 1.5px dashed #dfdacf;
+    margin: 12px 0;
+}
+
+#n8n-chat .chat-message-from-bot .chat-message-markdown ul,
+#n8n-chat .chat-message-from-bot .chat-message-markdown ol,
+#n8n-chat .chat-message-from-bot .n8n-markdown ul,
+#n8n-chat .chat-message-from-bot .n8n-markdown ol {
+    margin: 6px 0 10px 0;
+    padding-left: 18px;
+}
+
+#n8n-chat .chat-message-from-bot .chat-message-markdown li,
+#n8n-chat .chat-message-from-bot .n8n-markdown li {
+    margin: 4px 0;
+    line-height: 1.5;
+}
+
+#n8n-chat .chat-message-from-bot .chat-message-markdown code,
+#n8n-chat .chat-message-from-bot .n8n-markdown code {
+    background: rgba(255, 84, 20, 0.1);
+    color: #d9410a;
+    border: 1px solid rgba(255, 84, 20, 0.22);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-weight: 700;
+    font-size: 0.86em;
+}
+
+#n8n-chat .chat-message-from-bot .chat-message-markdown strong,
+#n8n-chat .chat-message-from-bot .n8n-markdown strong {
+    color: #111215;
+    font-weight: 700;
+}
+
+#n8n-chat .chat-message.chat-message-from-user:not(.chat-message-transparent) {
+    background: var(--accent-gradient, linear-gradient(135deg, #ff5414 0%, #ff7c33 100%));
+    font-weight: 500;
+    box-shadow: 0 6px 16px rgba(255, 84, 20, 0.24);
+}
+
+#n8n-chat .chat-layout .chat-footer {
+    padding: 10px 12px;
+}
+
+#n8n-chat .chat-inputs textarea::placeholder {
+    color: var(--text-muted, #8e94a5);
+}
+
+#n8n-chat .chat-input-send-button[disabled] {
+    background: #eceae2 !important;
+    color: #a0a6b5 !important;
+}
+
+/* Ẩn dòng "Powered by n8n" mặc định nếu rỗng để khung nhập gọn gàng */
+#n8n-chat .chat-powered-by:empty {
+    display: none;
+}
+
+/* ==========================================================================
+   OWNER PRIVACY LOCK — Ẩn tuyệt đối thanh Thống Kê Web (GA4) & Heatmap khỏi khách hàng
+   ========================================================================== */
+body:not(.preda-owner-unlocked) .floating-analytics-dock,
+body:not(.preda-owner-unlocked) .btn-floating-web-stats,
+body:not(.preda-owner-unlocked) .btn-floating-heatmap {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE — Tránh đè lên Mobile Sticky Bottom Bar (.mobile-sticky-bar)
+   ========================================================================== */
+@media (max-width: 768px) {
+    :root {
+        /* Đẩy bong bóng chat lên phía trên thanh CTA cố định đáy màn hình (~68px) */
+        --chat--window--bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        --chat--window--right: 16px;
+        --chat--toggle--size: 54px;
+        --chat--window--width: calc(100vw - 24px);
+        --chat--window--height: min(510px, calc(100dvh - 168px - env(safe-area-inset-bottom, 0px)));
+        --chat--window--margin-bottom: 10px;
+    }
+
+    #n8n-chat .chat-window-wrapper {
+        right: 12px;
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px));
+    }
+}

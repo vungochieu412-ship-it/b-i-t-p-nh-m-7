@@ -1,0 +1,431 @@
+{
+  "name": "Trợ lý AI Điều hành (LangChain EAIA Agent)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eaia-incoming-email",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook - Nhận Email Thử Nghiệm",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        160,
+        300
+      ],
+      "webhookId": "eaia-incoming-email-webhook"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": true,
+        "filters": {
+          "readStatus": "unread"
+        }
+      },
+      "id": "node-gmail-trigger",
+      "name": "Gmail Trigger - Đọc Thư Mới Đến",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1,
+      "position": [
+        160,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Chuẩn hóa dữ liệu email đến từ Webhook hoặc Gmail Trigger\nconst item = $input.first().json;\n\nconst from = item.from || item.From || item.sender || (item.payload && item.payload.headers && item.payload.headers.find(h => h.name.toLowerCase() === 'from')?.value) || 'alex.chen@sequoiacap.com';\nconst to = item.to || item.To || item.recipient || 'harrison@langchain.dev';\nconst subject = item.subject || item.Subject || (item.payload && item.payload.headers && item.payload.headers.find(h => h.name.toLowerCase() === 'subject')?.value) || 'Giới thiệu Founder AI Agents (Vòng Seed)';\nconst content = item.content || item.body || item.text || item.snippet || item.snippetContent || `Chào anh Harrison,\\n\\nMột nhóm sáng lập AI Agent trong vườn ươm Sequoia vừa đạt 20k$ MRR và rất muốn trao đổi 20 phút cùng anh để xin ý kiến về kiến trúc LangGraph.\\n\\nAnh có sẵn lòng kết nối không? Tôi gửi one-pager qua nhé!\\n\\nAlex Chen\\nPartner, Sequoia Capital`;\nconst date = item.date || item.Date || new Date().toISOString();\nconst id = item.id || `msg-${Date.now()}`;\nconst threadId = item.threadId || `th-${Date.now()}`;\n\nreturn [{\n  json: {\n    id,\n    threadId,\n    from,\n    to,\n    subject,\n    content,\n    date\n  }\n}];"
+      },
+      "id": "node-normalize-email",
+      "name": "Chuẩn Hóa Dữ Liệu Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Hồ Sơ Điều Hành & Quy Tắc Phân Loại từ config.yaml\nconst email = $input.first().json;\n\nconst config = {\n  name: 'Harrison',\n  full_name: 'Harrison Chase',\n  email: 'harrison@langchain.dev',\n  background: 'Harrison là CEO và đồng sáng lập của LangChain - nền tảng xây dựng LLM và Autonomous Agents.',\n  timezone: 'PST',\n  schedule_preferences: 'Mặc định cuộc họp kéo dài 30 phút. Khung giờ ưu tiên: Thứ Ba, Thứ Tư, Thứ Năm buổi chiều.',\n  background_preferences: 'LangChain có Giám đốc Marketing là Linda (linda@langchain.dev). Nếu có lời mời podcast, truyền thông, hãy CC Linda để xử lý.',\n  response_preferences: 'Ngắn gọn, thân thiện, thẳng vào vấn đề. Tránh rườm rà khách sáo.',\n  rewrite_preferences: 'Khớp với phong cách người gửi. Nếu thân mật, trả lời trực diện không chào hỏi thừa. Tuyệt đối không để lộ đang dùng trợ lý ảo.',\n  triage_no: '- Email spam quảng cáo tự động\\n- Chào hàng lạnh từ vendor (Cold sales pitches)\\n- Thư mời họp tự động\\n- Email đã có nhân sự khác trong công ty xử lý',\n  triage_notify: '- Net new Google Docs được chia sẻ\\n- Tài liệu DocuSign cần ký tên (\"Complete with DocuSign\", chưa ký)\\n- Đề cập hoặc hỏi đáp kỹ thuật quan trọng',\n  triage_email: '- Khách hàng hỏi câu hỏi cần Harrison trả lời\\n- Yêu cầu giới thiệu Founder với các quỹ đầu tư VC\\n- Yêu cầu xếp lịch hẹn từ đối tác hoặc hội đồng quản trị\\n- Email trực tiếp từ luật sư hoặc nhà đầu tư'\n};\n\nreturn [{\n  json: {\n    email,\n    config\n  }\n}];"
+      },
+      "id": "node-executive-config",
+      "name": "Nhúng Quy Tắc & Hồ Sơ Lãnh Đạo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Động Cơ AI Phân Loại & Lý Luận (Triage Engine chuẩn EAIA)\nconst { email, config } = $input.first().json;\nconst textLower = (email.content + ' ' + email.subject).toLowerCase();\nconst senderLower = email.from.toLowerCase();\n\nlet response = 'email';\nlet logic = '';\nlet category = 'Giao Tiếp Chung';\nlet urgency = 'medium';\n\n// 1. Nhánh BỎ QUA (triage_no: Spam, chào hàng lạnh)\nif (textLower.includes('unsubscribe') || textLower.includes('quota') || textLower.includes('cold outbound') || textLower.includes('chào hàng') || textLower.includes('leadgen') || textLower.includes('b2b pipeline')) {\n  response = 'no';\n  category = 'Chào Hàng Rác / Bỏ Qua';\n  urgency = 'low';\n  logic = `Khớp quy tắc triage_no: Thư chào hàng tự động từ nhà cung cấp bên ngoài. Lãnh đạo ${config.name} không quan tâm các chào hàng lạnh này. Đã tự động bỏ qua.`;\n}\n// 2. Nhánh BÁO CÁO NHANH (triage_notify: DocuSign, Google Docs)\nelse if (textLower.includes('docusign') || textLower.includes('ký tên') || textLower.includes('hợp đồng') || textLower.includes('google docs')) {\n  if (textLower.includes('completed: complete with docusign')) {\n    response = 'no';\n    category = 'Hợp Đồng (Đã Ký Xong)';\n    urgency = 'low';\n    logic = `Khớp quy tắc triage_no: Tài liệu DocuSign đã hoàn thành ký. Không cần hành động.`;\n  } else {\n    response = 'notify';\n    category = 'Văn Bản & Pháp Lý Cần Ký';\n    urgency = 'high';\n    logic = `Khớp quy tắc triage_notify: Tài liệu DocuSign cần chữ ký của ${config.name}. Báo cáo nhanh cho sếp mà không cần soạn email trả lời.`;\n  }\n}\n// 3. Nhánh HỎI Ý KIẾN (triage_question: Lời mời diễn thuyết Keynote)\nelse if (textLower.includes('keynote') || textLower.includes('diễn thuyết') || textLower.includes('diễn giả') || textLower.includes('hội nghị') || textLower.includes('summit')) {\n  response = 'question';\n  category = 'Hội Thảo & Sự Kiện';\n  urgency = 'high';\n  logic = `Phát hiện lời mời diễn thuyết trước công chúng. Theo quy tắc EAIA, trợ lý không được tự ý nhận lời nếu chưa có ý kiến của ${config.name}. Cần xin chỉ đạo của sếp.`;\n}\n// 4. Nhánh SOẠN THẢO TRẢ LỜI (triage_email: Media, VC Intro, Lịch họp, Khách hàng)\nelse if (textLower.includes('podcast') || textLower.includes('phỏng vấn') || textLower.includes('truyền thông')) {\n  response = 'email';\n  category = 'Truyền Thông & PR';\n  urgency = 'medium';\n  logic = `Khớp background_preferences: Lời mời truyền thông. Tự động CC Linda (Marketing) để cô ấy tiếp nhận điều phối.`;\n}\nelse if (textLower.includes('intro') || textLower.includes('giới thiệu') || textLower.includes('one-pager') || textLower.includes('founder')) {\n  response = 'email';\n  category = 'Nhà Đầu Tư & Hệ Sinh Thái';\n  urgency = 'high';\n  logic = `Khớp quy tắc triage_email: Yêu cầu kết nối founder từ đối tác VC quỹ lớn. Quan hệ hệ sinh thái ưu tiên cao.`;\n}\nelse if (textLower.includes('meet') || textLower.includes('họp') || textLower.includes('lịch') || textLower.includes('sync') || textLower.includes('trao đổi 20 phút') || textLower.includes('30 phút')) {\n  response = 'email';\n  category = 'Yêu Cầu Lịch Họp';\n  urgency = 'high';\n  logic = `Khớp quy tắc triage_email: Yêu cầu họp trực tiếp. Kích hoạt Trợ lý Lịch họp để đề xuất các khung giờ rảnh 30 phút.`;\n}\nelse {\n  response = 'email';\n  category = 'Trao Đổi Đối Tác & Khách Hàng';\n  urgency = 'medium';\n  logic = `Khớp quy tắc triage_email: Email từ đối tác/khách hàng cần ý kiến phản hồi của ${config.name}.`;\n}\n\nreturn [{\n  json: {\n    email,\n    config,\n    triage: {\n      response,\n      logic,\n      category,\n      urgency\n    }\n  }\n}];"
+      },
+      "id": "node-ai-triage-reasoner",
+      "name": "EAIA AI Phân Loại & Lý Luận (Triage)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.triage.response }}",
+                    "rightValue": "no",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.triage.response }}",
+                    "rightValue": "notify",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.triage.response }}",
+                    "rightValue": "question",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.triage.response }}",
+                    "rightValue": "email",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        }
+      },
+      "id": "node-triage-switch",
+      "name": "Switch - Rẽ Nhánh Theo Quyết Định",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nhánh NO: Bỏ qua và Lưu trữ\nconst { email, triage } = $input.first().json;\nreturn [{\n  json: {\n    status: 'ignored',\n    message: `Đã tự động bỏ qua và lưu trữ email từ ${email.from}.`,\n    reason: triage.logic,\n    emailId: email.id\n  }\n}];"
+      },
+      "id": "node-branch-no",
+      "name": "Bỏ Qua & Lưu Trữ Thư Rác (No)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nhánh NOTIFY: Gửi Cảnh báo Nhanh cho Sếp (Slack / Telegram)\nconst { email, triage, config } = $input.first().json;\nreturn [{\n  json: {\n    status: 'notified',\n    alertType: 'EXECUTIVE_FYI',\n    recipient: config.name,\n    subject: `🔔 Báo Cáo FYI: ${email.subject}`,\n    summary: email.content.substring(0, 200) + '...',\n    reason: triage.logic,\n    action: 'Không cần gửi thư trả lời. Lãnh đạo chỉ cần xem xét văn bản.'\n  }\n}];"
+      },
+      "id": "node-branch-notify",
+      "name": "Báo Cáo Nhanh Cho Lãnh Đạo (Notify)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nhánh QUESTION: Hỏi Ý Kiến Sếp (Question Tool)\nconst { email, triage, config } = $input.first().json;\nreturn [{\n  json: {\n    status: 'needs_clarification',\n    question: `Anh có muốn nhận lời diễn thuyết tại \"${email.subject}\" không?`,\n    options: [\n      'Đồng ý, phát biểu Keynote 30 phút',\n      'Đồng ý, tham gia Tọa đàm Panel',\n      'Từ chối khéo léo (tập trung sản phẩm)',\n      'Ủy quyền cho đội ngũ DevRel'\n    ],\n    from: email.from,\n    reason: triage.logic\n  }\n}];"
+      },
+      "id": "node-branch-question",
+      "name": "Xin Ý Kiến Sếp (Question Tool)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Trợ Lý Lịch Họp (Meeting Assistant)\nconst { email, config, triage } = $input.first().json;\nconst textLower = (email.content + ' ' + email.subject).toLowerCase();\n\nlet meetingAssistant = null;\nif (textLower.includes('họp') || textLower.includes('meet') || textLower.includes('lịch') || textLower.includes('sync') || textLower.includes('trao đổi 20 phút') || textLower.includes('30 phút')) {\n  meetingAssistant = {\n    detectedMeeting: true,\n    proposedTimes: [\n      'Thứ Ba tuần tới 14:00',\n      'Thứ Năm tuần tới 15:30'\n    ],\n    duration: '30 phút',\n    title: `Cuộc họp: ${email.subject}`,\n    attendees: [email.from, config.email]\n  };\n}\n\nreturn [{\n  json: {\n    email,\n    config,\n    triage,\n    meetingAssistant\n  }\n}];"
+      },
+      "id": "node-meeting-detector",
+      "name": "Trợ Lý Xếp Lịch Họp (Slot Finder)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Soạn Thảo Bản Nháp Cơ Bản (Factual Draft)\nconst { email, config, triage, meetingAssistant } = $input.first().json;\nconst textLower = (email.content + ' ' + email.subject).toLowerCase();\n\nlet baseDraft = '';\nlet ccRecipients = [];\n\nif (triage.category === 'Truyền Thông & PR' || textLower.includes('podcast')) {\n  ccRecipients = ['linda@langchain.dev'];\n  baseDraft = `Chào bạn,\\n\\nCảm ơn bạn đã liên hệ. Tôi xin phép giới thiệu Linda từ đội ngũ Tiếp thị Sản phẩm của chúng tôi (được CC trong thư). Linda là người quản lý toàn bộ các buổi podcast và truyền thông của LangChain, cô ấy sẽ trực tiếp trao đổi và xếp lịch cùng bạn.\\n\\nTrân trọng,\\n${config.full_name}`;\n} else if (triage.category === 'Nhà Đầu Tư & Hệ Sinh Thái' || textLower.includes('intro')) {\n  baseDraft = `Chào anh,\\n\\nCảm ơn anh đã liên hệ! Tôi rất sẵn lòng trò chuyện và hỗ trợ đội ngũ này. Anh vui lòng chuyển tiếp bản tóm tắt one-pager và kết nối email giúp tôi nhé.\\n\\nTrân trọng,\\n${config.full_name}\\nCEO, LangChain`;\n} else if (meetingAssistant && meetingAssistant.detectedMeeting) {\n  baseDraft = `Kính gửi đối tác,\\n\\nTôi rất sẵn lòng gặp gỡ và trao đổi cùng bạn. Qua kiểm tra lịch làm việc, tôi có thể dành 30 phút vào ${meetingAssistant.proposedTimes.join(' hoặc ')}. Xin vui lòng cho tôi biết khung giờ nào thuận tiện nhất cho bạn.\\n\\nTrân trọng,\\n${config.full_name}`;\n} else {\n  baseDraft = `Cảm ơn bạn đã gửi email về \"${email.subject}\". Chúng tôi đang xem xét cùng đội ngũ chuyên gia và sẽ sớm phản hồi chi tiết tới bạn.\\n\\nTrân trọng,\\n${config.full_name}`;\n}\n\nreturn [{\n  json: {\n    email,\n    config,\n    triage,\n    meetingAssistant,\n    ccRecipients,\n    baseDraft\n  }\n}];"
+      },
+      "id": "node-ai-draft-agent",
+      "name": "Agent Soạn Thảo Bản Nháp (Draft)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tinh Chỉnh Giọng Văn Lãnh Đạo (Executive Tone Rewriter)\nconst { email, config, triage, meetingAssistant, ccRecipients, baseDraft } = $input.first().json;\nconst textLower = (email.content + ' ' + email.subject).toLowerCase();\n\nlet rewrittenDraft = '';\nlet toneLogic = '';\n\nif (triage.category === 'Nhà Đầu Tư & Hệ Sinh Thái') {\n  rewrittenDraft = `Chào Alex,\\n\\nRất sẵn lòng. Anh cứ gửi bản giới thiệu và kết nối email giúp tôi nhé!\\n\\n${config.name}`;\n  toneLogic = 'Quy tắc giọng văn Harrison: Khi trò chuyện cùng đối tác thân cận, viết trực diện, tự nhiên, không thủ tục chào kết khách sáo.';\n} else if (triage.category === 'Truyền Thông & PR') {\n  rewrittenDraft = `Chào Sara,\\n\\nCảm ơn bạn đã nhớ tới chúng tôi! Tôi xin phép CC Linda bên đội ngũ Marketing — cô ấy phụ trách toàn bộ lịch podcast bên tôi và sẽ phối hợp trực tiếp cùng bạn nhé.\\n\\nThân mến,\\n${config.name}`;\n  toneLogic = 'Quy tắc giọng văn Harrison: Thân thiện, ủy quyền nhanh gọn cho Linda tiếp quản.';\n} else if (meetingAssistant && meetingAssistant.detectedMeeting) {\n  rewrittenDraft = `Rất sẵn lòng. Khung giờ ${meetingAssistant.proposedTimes[0]} hoặc ${meetingAssistant.proposedTimes[1]} có thuận tiện cho bên bạn không?\\n\\n${config.name}`;\n  toneLogic = 'Quy tắc giọng văn Harrison: Ngắn gọn, đề xuất giờ họp trực tiếp không rườm rà.';\n} else {\n  rewrittenDraft = `Cảm ơn bạn đã liên hệ! Tôi đang cùng đội ngũ xem xét nội dung này và sẽ sớm có phản hồi chi tiết tới bạn nhé.\\n\\n${config.name}`;\n  toneLogic = 'Quy tắc giọng văn Harrison: Tự nhiên, phản hồi nhanh và thân thiện.';\n}\n\nreturn [{\n  json: {\n    email,\n    config,\n    triage,\n    meetingAssistant,\n    ccRecipients,\n    baseDraft,\n    rewrittenDraft,\n    toneLogic\n  }\n}];"
+      },
+      "id": "node-ai-tone-rewriter",
+      "name": "Agent Đổi Giọng Văn Lãnh Đạo (Rewrite)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      },
+      "id": "node-human-in-the-loop",
+      "name": "Chờ Lãnh Đạo Phê Duyệt (Wait Node)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2100,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gửi Email Phê Duyệt & Đặt Lịch Google Calendar\nconst data = $input.first().json;\n\nreturn [{\n  json: {\n    status: 'dispatched',\n    action: 'EMAIL_DA_GUI',\n    recipient: data.email.from,\n    subject: `Re: ${data.email.subject}`,\n    sentContent: data.rewrittenDraft || data.baseDraft,\n    cc: data.ccRecipients,\n    calendarScheduled: data.meetingAssistant?.detectedMeeting ? true : false,\n    dispatchedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-dispatch-action",
+      "name": "Gửi Email & Lên Lịch Hẹn",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        680
+      ]
+    }
+  ],
+  "pinData": {
+    "node-webhook-trigger": [
+      {
+        "from": "alex.chen@sequoiacap.com",
+        "to": "harrison@langchain.dev",
+        "subject": "Giới thiệu Founder AI Agents (Vòng Seed)",
+        "content": "Chào anh Harrison,\n\nMột nhóm sáng lập AI Agent trong vườn ươm Sequoia vừa đạt 20k$ MRR và rất muốn trao đổi 20 phút cùng anh để xin ý kiến về kiến trúc LangGraph.\n\nAnh có sẵn lòng kết nối không? Tôi gửi one-pager qua nhé!\n\nAlex Chen\nPartner, Sequoia Capital"
+      }
+    ]
+  },
+  "connections": {
+    "Webhook - Nhận Email Thử Nghiệm": {
+      "main": [
+        [
+          {
+            "node": "Chuẩn Hóa Dữ Liệu Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger - Đọc Thư Mới Đến": {
+      "main": [
+        [
+          {
+            "node": "Chuẩn Hóa Dữ Liệu Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chuẩn Hóa Dữ Liệu Email": {
+      "main": [
+        [
+          {
+            "node": "Nhúng Quy Tắc & Hồ Sơ Lãnh Đạo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhúng Quy Tắc & Hồ Sơ Lãnh Đạo": {
+      "main": [
+        [
+          {
+            "node": "EAIA AI Phân Loại & Lý Luận (Triage)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EAIA AI Phân Loại & Lý Luận (Triage)": {
+      "main": [
+        [
+          {
+            "node": "Switch - Rẽ Nhánh Theo Quyết Định",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Rẽ Nhánh Theo Quyết Định": {
+      "main": [
+        [
+          {
+            "node": "Bỏ Qua & Lưu Trữ Thư Rác (No)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Báo Cáo Nhanh Cho Lãnh Đạo (Notify)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Xin Ý Kiến Sếp (Question Tool)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Trợ Lý Xếp Lịch Họp (Slot Finder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trợ Lý Xếp Lịch Họp (Slot Finder)": {
+      "main": [
+        [
+          {
+            "node": "Agent Soạn Thảo Bản Nháp (Draft)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Soạn Thảo Bản Nháp (Draft)": {
+      "main": [
+        [
+          {
+            "node": "Agent Đổi Giọng Văn Lãnh Đạo (Rewrite)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Đổi Giọng Văn Lãnh Đạo (Rewrite)": {
+      "main": [
+        [
+          {
+            "node": "Chờ Lãnh Đạo Phê Duyệt (Wait Node)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chờ Lãnh Đạo Phê Duyệt (Wait Node)": {
+      "main": [
+        [
+          {
+            "node": "Gửi Email & Lên Lịch Hẹn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

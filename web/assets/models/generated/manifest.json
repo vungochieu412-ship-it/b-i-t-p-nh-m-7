@@ -1,0 +1,1328 @@
+{
+  "1": {
+    "id": 1,
+    "catalogName": "Anta KAI 1 'Artist on Court'",
+    "src": "assets/models/generated/shoe-1.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-1-hunyuan-mv.glb",
+    "referenceDir": "assets/references/001-anta-kai1",
+    "views": [
+      "lateral",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.958,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.98,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.5,
+          10.8
+        ]
+      }
+    },
+    "photoCoverage": 0.659,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://anta.com/products/anta-kai-1-artist-on-court",
+    "product": "Anta KAI 1 'Artist on Court' 8124B1102S-7",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 6402120,
+    "size_m": [
+      0.3,
+      0.145,
+      0.108
+    ]
+  },
+  "2": {
+    "id": 2,
+    "catalogName": "Li-Ning Wade All City 12 'Announcement'",
+    "src": "assets/models/generated/shoe-2.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-6-hunyuan-mv.glb",
+    "referenceDir": "assets/references/002-wade-all-city-12",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.901,
+      "mirroredMesh": true,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.966,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.7,
+          11.1
+        ]
+      }
+    },
+    "photoCoverage": 0.77,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://wayofwade.com/products/wade-all-city-12-encore-announcement (ảnh chính hãng 1500 px)",
+    "product": "Li-Ning Wade All City 12 Encore 'Announcement' ABAU029-2 (trùng ảnh catalog)",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4590316,
+    "size_m": [
+      0.3,
+      0.147,
+      0.111
+    ],
+    "geometryFrom": 6
+  },
+  "3": {
+    "id": 3,
+    "catalogName": "Li-Ning Wade 808 3 Ultra 'White Gold'",
+    "src": "assets/models/generated/shoe-3.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-18-hunyuan-mv.glb",
+    "referenceDir": "assets/references/003-wade-808-3-ultra",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.913,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.959,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          13.9,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.196,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/wade-808-3-ultra.png)",
+    "product": "Li-Ning Wade 808 3 Ultra 'White Gold'",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": -1,
+    "triangles": 44999,
+    "bytes": 4469524,
+    "size_m": [
+      0.3,
+      0.139,
+      0.109
+    ],
+    "geometryFrom": 18
+  },
+  "4": {
+    "id": 4,
+    "catalogName": "Li-Ning Way of Wade 10 'Test R1'",
+    "src": "assets/models/generated/shoe-4.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-25-hunyuan-mv.glb",
+    "referenceDir": "assets/references/004-way-of-wade-10-test-r1",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.898,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.966,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          16.6,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.208,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/way-of-wade-10.png)",
+    "product": "Li-Ning Way of Wade 10 'Test R1'",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4451580,
+    "size_m": [
+      0.3,
+      0.166,
+      0.109
+    ],
+    "geometryFrom": 25
+  },
+  "5": {
+    "id": 5,
+    "catalogName": "Rigorer AR1 'Ice Cream' (Austin Reaves)",
+    "src": "assets/models/generated/shoe-5.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-6-hunyuan-mv.glb",
+    "referenceDir": "assets/references/005-rigorer-ar1-ice-cream",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.952,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.987,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.6,
+          11.5
+        ]
+      }
+    },
+    "photoCoverage": 0.787,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://rigorer.com/products/austin-reaves-signature-shoes-rigorer-ar1-white-pink-z323360104-037 (ảnh chính hãng 750 px)",
+    "product": "Rigorer AR1 'Ice Cream' (rigorer.com ghi 'White/Pink' Z323360104-037; KICKS CREW bán 'Ice Cream' Z323360104-032 — cùng thiết kế trắng/hồng/xanh pastel, đã đối chiếu ảnh 'Ice Cream' của Sneaker Freaker và ảnh catalog)",
+    "enhanced": "Real-ESRGAN x4plus + tách nền rembg isnet-general-use (tools/upscale_esrgan.py --cutout)",
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4366840,
+    "size_m": [
+      0.301,
+      0.146,
+      0.115
+    ],
+    "geometryFrom": 6
+  },
+  "6": {
+    "id": 6,
+    "catalogName": "Rigorer AR1 'Year of the Dragon'",
+    "src": "assets/models/generated/shoe-6.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-6-hunyuan-mv.glb",
+    "referenceDir": "assets/references/006-rigorer-ar1-year-of-dragon",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.94,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.974,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.6,
+          11.6
+        ]
+      }
+    },
+    "photoCoverage": 0.786,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://rigorer.com/products/rigorer-ar1-year-of-dragon-z323360104-16 (ảnh chính hãng 750 px)",
+    "product": "Rigorer AR1 'Year of the Dragon' Z323360104-16",
+    "enhanced": "Real-ESRGAN x4plus + tách nền rembg isnet-general-use (tools/upscale_esrgan.py --cutout)",
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5688104,
+    "size_m": [
+      0.3,
+      0.146,
+      0.116
+    ]
+  },
+  "7": {
+    "id": 7,
+    "catalogName": "Anta KT 9 'Splash Party' (Klay Thompson)",
+    "src": "assets/models/generated/shoe-7.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-25-hunyuan-mv.glb",
+    "referenceDir": "assets/references/007-anta-kt9-splash-party",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.907,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.951,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          16.3,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.192,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/anta-kt-9.png)",
+    "product": "Anta KT 9 'Splash Party' (Klay Thompson)",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5109080,
+    "size_m": [
+      0.3,
+      0.163,
+      0.109
+    ],
+    "geometryFrom": 25
+  },
+  "8": {
+    "id": 8,
+    "catalogName": "Nike Kobe 5 Protro 'Bruce Lee'",
+    "src": "assets/models/generated/shoe-8.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-8-hunyuan-mv.glb",
+    "referenceDir": "assets/references/008-kobe5-bruce-lee",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.944,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.982,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.7,
+          11.3
+        ]
+      }
+    },
+    "photoCoverage": 0.755,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/jp/launch/t/kobe-5-protro-bruce-lee",
+    "product": "Nike Kobe 5 Protro 'Bruce Lee' CD4991-700",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5134600,
+    "size_m": [
+      0.3,
+      0.147,
+      0.113
+    ]
+  },
+  "9": {
+    "id": 9,
+    "catalogName": "Nike Kobe 6 Protro 'Reverse Grinch'",
+    "src": "assets/models/generated/shoe-9.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-9-hunyuan-mv.glb",
+    "referenceDir": "assets/references/009-kobe6-reverse-grinch",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.925,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.978,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          16.0,
+          11.1
+        ]
+      }
+    },
+    "photoCoverage": 0.682,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/sg/launch/t/kobe-6-protro-reverse",
+    "product": "Nike Kobe 6 Protro 'Reverse Grinch' FV4921-600",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 5699816,
+    "size_m": [
+      0.3,
+      0.16,
+      0.111
+    ]
+  },
+  "10": {
+    "id": 10,
+    "catalogName": "Nike Kobe 8 Protro 'Court Purple'",
+    "src": "assets/models/generated/shoe-10.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-10-hunyuan-mv.glb",
+    "referenceDir": "assets/references/010-kobe8-court-purple",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.957,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.974,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          12.5,
+          10.7
+        ]
+      }
+    },
+    "photoCoverage": 0.689,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/sg/launch/t/kobe-8-protro-court-purple",
+    "product": "Nike Kobe 8 Protro 'Court Purple' FQ3549-100",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4931632,
+    "size_m": [
+      0.3,
+      0.125,
+      0.107
+    ]
+  },
+  "11": {
+    "id": 11,
+    "catalogName": "Nike Kobe 8 Protro 'Venice Beach'",
+    "src": "assets/models/generated/shoe-11.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-11-hunyuan-mv.glb",
+    "referenceDir": "assets/references/011-kobe8-venice-beach",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.933,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.973,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          12.2,
+          10.6
+        ]
+      }
+    },
+    "photoCoverage": 0.645,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/ph/launch/t/kobe-8-protro-venice-beach-basketball-shoes",
+    "product": "Nike Kobe 8 Protro 'Venice Beach' FQ3548-001",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5603020,
+    "size_m": [
+      0.3,
+      0.122,
+      0.106
+    ]
+  },
+  "12": {
+    "id": 12,
+    "catalogName": "Nike Kobe 4 Protro 'Mambacita'",
+    "src": "assets/models/generated/shoe-12.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-12-hunyuan-mv.glb",
+    "referenceDir": "assets/references/012-kobe4-mambacita",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.943,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.983,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.8,
+          11.0
+        ]
+      }
+    },
+    "photoCoverage": 0.746,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/sg/launch/t/kobe-4-protro-mambacita",
+    "product": "Nike Kobe 4 Protro 'Mambacita' FJ9363-100",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4573948,
+    "size_m": [
+      0.3,
+      0.148,
+      0.11
+    ]
+  },
+  "13": {
+    "id": 13,
+    "catalogName": "Nike Kobe 4 Protro 'Girl Dad'",
+    "src": "assets/models/generated/shoe-13.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-13-hunyuan-mv.glb",
+    "referenceDir": "assets/references/013-kobe4-girl-dad",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.952,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.988,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.1,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.821,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/sg/launch/t/kobe-4-protro-girl-dad",
+    "product": "Nike Kobe 4 Protro 'Girl Dad' FQ3545-300",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44999,
+    "bytes": 4801976,
+    "size_m": [
+      0.3,
+      0.141,
+      0.109
+    ]
+  },
+  "14": {
+    "id": 14,
+    "catalogName": "Nike Sabrina 2 'Court Vision'",
+    "src": "assets/models/generated/shoe-14.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-14-hunyuan-mv.glb",
+    "referenceDir": "assets/references/014-sabrina2-court-vision",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.947,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.986,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.9,
+          11.3
+        ]
+      }
+    },
+    "photoCoverage": 0.798,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:FZ1517-500 (product feed nike.com)",
+    "product": "Nike Sabrina 2 'Colour Vision' EP FZ1517-500 (bản EP của 'Court Vision')",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 5669144,
+    "size_m": [
+      0.3,
+      0.149,
+      0.113
+    ]
+  },
+  "15": {
+    "id": 15,
+    "catalogName": "Nike Sabrina 1 'Dedication'",
+    "src": "assets/models/generated/shoe-15.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-15-hunyuan-mv.glb",
+    "referenceDir": "assets/references/015-sabrina1-dedication",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.943,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.984,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.7,
+          11.7
+        ]
+      }
+    },
+    "photoCoverage": 0.673,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:HF5518-302 (product feed nike.com)",
+    "product": "Nike Sabrina 1 'Dedication' HF5518-302",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 5252144,
+    "size_m": [
+      0.3,
+      0.147,
+      0.117
+    ]
+  },
+  "16": {
+    "id": 16,
+    "catalogName": "Nike G.T. Cut 3 'Blueprint'",
+    "src": "assets/models/generated/shoe-16.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-16-hunyuan-mv.glb",
+    "referenceDir": "assets/references/016-gt-cut3-blueprint",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.942,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.977,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          15.3,
+          11.0
+        ]
+      }
+    },
+    "photoCoverage": 0.666,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:HJ8205-100 (product feed nike.com)",
+    "product": "Nike G.T. Cut 3 EP 'Blueprint' HJ8205-100",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 4418020,
+    "size_m": [
+      0.3,
+      0.153,
+      0.11
+    ]
+  },
+  "17": {
+    "id": 17,
+    "catalogName": "Nike Book 1 'Mirage' (Devin Booker)",
+    "src": "assets/models/generated/shoe-17.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-17-hunyuan-mv.glb",
+    "referenceDir": "assets/references/017-book1-mirage",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.963,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.978,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          12.9,
+          10.5
+        ]
+      }
+    },
+    "photoCoverage": 0.682,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "https://www.nike.com/launch/t/book-1-mirage",
+    "product": "Nike Book 1 'Mirage' FJ4249-100",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4318888,
+    "size_m": [
+      0.3,
+      0.129,
+      0.105
+    ]
+  },
+  "18": {
+    "id": 18,
+    "catalogName": "Nike Ja 2 'Nightmare' (Ja Morant)",
+    "src": "assets/models/generated/shoe-18.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-18-hunyuan-mv.glb",
+    "referenceDir": "assets/references/018-ja2-nightmare",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.954,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.985,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.0,
+          11.3
+        ]
+      }
+    },
+    "photoCoverage": 0.748,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:HQ2637-600 (product feed nike.com)",
+    "product": "Nike Ja 2 'Nightmare' EP HQ2637-600",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44999,
+    "bytes": 5354848,
+    "size_m": [
+      0.3,
+      0.14,
+      0.113
+    ]
+  },
+  "19": {
+    "id": 19,
+    "catalogName": "Nike Ja 1 'Zombie / Halloween'",
+    "src": "assets/models/generated/shoe-19.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-19-hunyuan-mv.glb",
+    "referenceDir": "assets/references/019-ja1-zombie",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.938,
+      "mirroredMesh": true,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.977,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.3,
+          11.3
+        ]
+      }
+    },
+    "photoCoverage": 0.761,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:FD6565-300 (product feed nike.com)",
+    "product": "Nike Ja 1 'Zombie' FD6565-300",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 5662120,
+    "size_m": [
+      0.3,
+      0.143,
+      0.113
+    ]
+  },
+  "20": {
+    "id": 20,
+    "catalogName": "Jordan Luka 2 'Lake Bled'",
+    "src": "assets/models/generated/shoe-20.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-20-hunyuan-mv.glb",
+    "referenceDir": "assets/references/020-luka2-caves-grey",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.949,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.974,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          18.5,
+          10.8
+        ]
+      }
+    },
+    "photoCoverage": 0.796,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:DX9034-008 (product feed nike.com)",
+    "product": "Jordan Luka 2 PF 'Caves' DX9034-008 (Smoke Grey/Laser Orange) — khớp ảnh catalog; tên catalog đang ghi 'Lake Bled'",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 5504696,
+    "size_m": [
+      0.3,
+      0.185,
+      0.108
+    ]
+  },
+  "21": {
+    "id": 21,
+    "catalogName": "Jordan Tatum 2 'Sidewalk Chalk'",
+    "src": "assets/models/generated/shoe-21.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-21-hunyuan-mv.glb",
+    "referenceDir": "assets/references/021-tatum2-sidewalk-chalk",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.947,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.989,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          15.4,
+          11.0
+        ]
+      }
+    },
+    "photoCoverage": 0.835,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:FZ2202-600 (product feed nike.com)",
+    "product": "Jordan Tatum 2 'Sidewalk Chalk' FZ2202-600",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5620044,
+    "size_m": [
+      0.3,
+      0.154,
+      0.11
+    ]
+  },
+  "22": {
+    "id": 22,
+    "catalogName": "Jordan Tatum 1 'Barbershop'",
+    "src": "assets/models/generated/shoe-22.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-13-hunyuan-mv.glb",
+    "referenceDir": "assets/references/022-tatum1-barbershop",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.906,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.982,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          13.9,
+          10.4
+        ]
+      }
+    },
+    "photoCoverage": 0.8,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:DX5571-180 (product feed nike.com)",
+    "product": "Jordan Tatum 1 'Barbershop' DX5571-180",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44998,
+    "bytes": 5252728,
+    "size_m": [
+      0.3,
+      0.139,
+      0.104
+    ],
+    "geometryFrom": 13
+  },
+  "23": {
+    "id": 23,
+    "catalogName": "Air Jordan XXXVIII Low PF",
+    "src": "assets/models/generated/shoe-23.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-12-hunyuan-mv.glb",
+    "referenceDir": "assets/references/023-aj38-low-pf",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.93,
+      "mirroredMesh": true,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.981,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          15.5,
+          11.0
+        ]
+      }
+    },
+    "photoCoverage": 0.745,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:FD2325-101 (product feed nike.com)",
+    "product": "Air Jordan XXXVIII Low PF 'White/Black/Siren Red' FD2325-101",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5888224,
+    "size_m": [
+      0.301,
+      0.155,
+      0.11
+    ],
+    "geometryFrom": 12
+  },
+  "24": {
+    "id": 24,
+    "catalogName": "Nike LeBron XXI 'Aragonite'",
+    "src": "assets/models/generated/shoe-24.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-18-hunyuan-mv.glb",
+    "referenceDir": "assets/references/024-lebron21-aragonite",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.941,
+      "mirroredMesh": true,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.98,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.4,
+          11.1
+        ]
+      }
+    },
+    "photoCoverage": 0.754,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:HF5467-300 (product feed nike.com)",
+    "product": "Nike LeBron XXI 'Aragonite' HF5467-300 (cùng phối với bản EP HF5466-300 trong catalog)",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 44999,
+    "bytes": 6083516,
+    "size_m": [
+      0.3,
+      0.144,
+      0.111
+    ],
+    "geometryFrom": 18
+  },
+  "25": {
+    "id": 25,
+    "catalogName": "Nike LeBron NXXT Gen AMPD",
+    "src": "assets/models/generated/shoe-25.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-25-hunyuan-mv.glb",
+    "referenceDir": "assets/references/025-lebron-nxxt-gen-ampd",
+    "views": [
+      "back",
+      "lateral",
+      "medial",
+      "sole",
+      "top"
+    ],
+    "align": {
+      "silhouetteIoU": 0.952,
+      "mirroredMesh": false,
+      "scaleTweak": 0.96,
+      "conform": {
+        "silhouetteIoU": 0.986,
+        "width": "ảnh top",
+        "size_cm": [
+          30.0,
+          14.4,
+          10.8
+        ]
+      }
+    },
+    "photoCoverage": 0.725,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "nike:FJ1567-500 (product feed nike.com)",
+    "product": "Nike LeBron NXXT Gen AMPD EP 'Field Purple' FJ1567-500",
+    "enhanced": null,
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 5452888,
+    "size_m": [
+      0.3,
+      0.144,
+      0.108
+    ]
+  },
+  "26": {
+    "id": 26,
+    "catalogName": "361° Big3 5.0 Quick Pro",
+    "src": "assets/models/generated/shoe-26.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-26-hunyuan-mv.glb",
+    "referenceDir": "assets/references/026-361-big3-5-quick-pro",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.958,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.976,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          14.6,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.238,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/361-big3-quick-pro.png)",
+    "product": "361° Big3 5.0 Quick Pro",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": -1,
+    "triangles": 45000,
+    "bytes": 4997116,
+    "size_m": [
+      0.3,
+      0.146,
+      0.109
+    ]
+  },
+  "27": {
+    "id": 27,
+    "catalogName": "Adidas Trae Young 3 'Arctic Fusion'",
+    "src": "assets/models/generated/shoe-27.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-27-hunyuan-mv.glb",
+    "referenceDir": "assets/references/027-trae-young-3",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.938,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.978,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          15.7,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.257,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/trae_young_3.png)",
+    "product": "Adidas Trae Young 3 'Arctic Fusion'",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": 1,
+    "triangles": 45000,
+    "bytes": 5398668,
+    "size_m": [
+      0.3,
+      0.157,
+      0.109
+    ]
+  },
+  "28": {
+    "id": 28,
+    "catalogName": "Adidas Dame 8 Extply (Damian Lillard)",
+    "src": "assets/models/generated/shoe-28.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-28-hunyuan-mv.glb",
+    "referenceDir": "assets/references/028-dame-8-extply",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.958,
+      "mirroredMesh": false,
+      "scaleTweak": 1.0,
+      "conform": {
+        "silhouetteIoU": 0.988,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          15.6,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.276,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/dame_8_extply.png)",
+    "product": "Adidas Dame 8 Extply (Damian Lillard)",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": 1,
+    "triangles": 45000,
+    "bytes": 4985400,
+    "size_m": [
+      0.3,
+      0.156,
+      0.109
+    ]
+  },
+  "29": {
+    "id": 29,
+    "catalogName": "Adidas Adizero Select 2.0 Low",
+    "src": "assets/models/generated/shoe-29.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-14-hunyuan-mv.glb",
+    "referenceDir": "assets/references/029-adizero-select-2-low",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.937,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.987,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          15.5,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.241,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/adizero_select_2.0_low_trainers_black_ig6619_01_standard.png)",
+    "product": "Adidas Adizero Select 2.0 Low",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": 1,
+    "triangles": 44998,
+    "bytes": 4685256,
+    "size_m": [
+      0.3,
+      0.155,
+      0.109
+    ],
+    "geometryFrom": 14
+  },
+  "30": {
+    "id": 30,
+    "catalogName": "Under Armour Curry Flow (Stephen Curry)",
+    "src": "assets/models/generated/shoe-30.glb",
+    "method": "ai-geometry+photo-bake",
+    "geometry": "assets/models/ai-raw/shoe-14-hunyuan-mv.glb",
+    "referenceDir": "assets/references/030-ua-curry-flow",
+    "views": [
+      "lateral"
+    ],
+    "align": {
+      "silhouetteIoU": 0.916,
+      "mirroredMesh": false,
+      "scaleTweak": 0.98,
+      "conform": {
+        "silhouetteIoU": 0.96,
+        "width": "tỉ lệ chuẩn 0.362",
+        "size_cm": [
+          30.0,
+          16.8,
+          10.9
+        ]
+      }
+    },
+    "photoCoverage": 0.228,
+    "texture": [
+      4096,
+      4096
+    ],
+    "sourceUrl": "Ảnh catalog hiện có (assets/shoes/cutout/ua-steph.png)",
+    "product": "Under Armour Curry Flow (Stephen Curry)",
+    "enhanced": "Real-ESRGAN x4plus (tools/upscale_esrgan.py)",
+    "toeAxis": 1,
+    "triangles": 44998,
+    "bytes": 6558180,
+    "size_m": [
+      0.3,
+      0.168,
+      0.109
+    ],
+    "geometryFrom": 14
+  }
+}

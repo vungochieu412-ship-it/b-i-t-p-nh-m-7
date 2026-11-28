@@ -1,0 +1,172 @@
+{
+  "name": "Preda Kicks - AI Agent Tự Động Gửi Hóa Đơn & Cẩm Nang Sau Thanh Toán",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "preda-kicks-order-paid",
+        "options": {}
+      },
+      "id": "node-webhook-paid",
+      "name": "Webhook - Nhận Đơn Đã Thanh Toán",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        160,
+        300
+      ],
+      "webhookId": "preda-kicks-payment-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Chuẩn hóa thông tin đơn hàng thanh toán từ PREDA KICKS\nconst raw = $input.first().json;\n\nconst orderCode = raw.orderCode || 'PK-8921';\nconst customerName = raw.fullName || raw.customerName || 'Khách Hàng VIP';\nconst customerEmail = raw.email || raw.customerEmail || 'khachhang@gmail.com';\nconst phone = raw.phone || '0912345678';\nconst shoeName = raw.shoeName || \"Anta KAI 1 'Artist on Court'\";\nconst shoeSize = raw.size || raw.recommendedSize || '42 EUR';\nconst price = raw.priceDisplay || '2.850.000₫';\nconst deposit = raw.depositDisplay || '855.000₫';\nconst depositRate = raw.depositRateDisplay || '30%';\nconst remaining = raw.remainingDisplay || '1.995.000₫';\nconst address = `${raw.address || 'Số 12 phố Trần Phú'}, ${raw.city || 'Hà Nội'}`;\nconst eta = raw.etaString || '10 - 14 ngày (Bay Air nguyên hộp)';\nconst paidTime = raw.paidTime || new Date().toLocaleString('vi-VN');\n\nreturn [{\n  json: {\n    orderCode,\n    customerName,\n    customerEmail,\n    phone,\n    shoeName,\n    shoeSize,\n    price,\n    deposit,\n    depositRate,\n    remaining,\n    address,\n    eta,\n    paidTime\n  }\n}];"
+      },
+      "id": "node-parse-order",
+      "name": "Chuẩn Hóa Thông Tin Đơn Hàng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        380,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI Concierge Agent: Phân tích mẫu giày & tạo hướng dẫn bảo quản cá nhân hóa\nconst order = $input.first().json;\nconst shoeLower = order.shoeName.toLowerCase();\n\nlet careTips = [];\nlet shoeHighlight = '';\n\nif (shoeLower.includes('kai') || shoeLower.includes('anta')) {\n  shoeHighlight = 'Dòng giày signature của Kyrie Irving với đệm NitroEdge đàn hồi cực cao và vân đế đa hướng bám sân.';\n  careTips = [\n    'Bảo quản đệm NitroEdge: Tránh phơi nắng trực tiếp trên 40°C sau khi cày sân ngoài trời để đệm không bị xẹp bọt khí.',\n    'Vệ sinh Upper sợi dệt: Sử dụng bàn chải lông mềm và dung dịch bọt khô chuyên dụng, tránh chà xước các chi tiết thêu Native American nghệ thuật.',\n    'Mặt sân khuyến nghị: Đế cao su chịu lực tốt trên cả sân gỗ trong nhà lẫn sân xi măng/sơn epoxy ngoài trời.'\n  ];\n} else if (shoeLower.includes('wade') || shoeLower.includes('li-ning') || shoeLower.includes('wow')) {\n  shoeHighlight = 'Công nghệ đệm Boom (PEBA) cao cấp bậc nhất cùng tấm Carbon chống xoắn hỗ trợ bật nhảy tối đa.';\n  careTips = [\n    'Bảo quản tấm Carbon: Sau các trận đấu căng, lau sạch cát bụi bám ở phần khoét hở đáy carbon để tránh trầy xước.',\n    'Vệ sinh chất liệu da/vải kỹ thuật: Lau nhẹ bằng khăn microfiber ẩm, xịt nano chống bám nước định kỳ 2 tuần/lần.',\n    'Cách phơi: Để nơi thoáng gió, nhét shoe trees hoặc giấy báo hút ẩm để giữ form mũi giày.'\n  ];\n} else if (shoeLower.includes('kobe') || shoeLower.includes('nike')) {\n  shoeHighlight = 'Huyền thoại tốc độ và độ nhạy bén với đệm Zoom Air kết hợp phylon siêu nhẹ.';\n  careTips = [\n    'Bảo vệ túi khí Zoom: Tránh giẫm lên các vật sắc nhọn, không sấy nhiệt độ cao.',\n    'Giữ gìn bộ đế trong (Icy sole): Nếu là đế icy trong suốt, tránh tiếp xúc nước bẩn để hạn chế ố vàng theo thời gian.',\n    'Vệ sinh dây giày: Tháo dây ngâm nước ấm pha xà phòng nhẹ 15 phút trước khi giặt.'\n  ];\n} else {\n  shoeHighlight = 'Giày bóng rổ hiệu năng cao chuẩn Authentic, cam kết hàng chính hãng 100%.';\n  careTips = [\n    'Bảo quản nơi thoáng khí, khô ráo sau mỗi buổi tập luyện.',\n    'Sử dụng vớ bóng rổ dệt dày chính hãng PREDA KICKS tặng kèm để bảo vệ gót chân và lót giày.',\n    'Không giặt máy giặt công nghiệp để tránh bung keo mép đế.'\n  ];\n}\n\nreturn [{\n  json: {\n    ...order,\n    shoeHighlight,\n    careTips\n  }\n}];"
+      },
+      "id": "node-ai-concierge",
+      "name": "AI Concierge - Tạo Hướng Dẫn Bảo Quản Giày",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tạo Mẫu Email Hóa Đơn Điện Tử HTML Sang Trọng PREDA KICKS\nconst data = $input.first().json;\n\nconst careTipsHtml = data.careTips.map((tip, idx) => `\n  <li style=\"margin-bottom: 8px; color: #cbd5e1; font-size: 13px; line-height: 1.5;\">\n    <strong style=\"color: #f97316;\">✓ Tip ${idx + 1}:</strong> ${tip}\n  </li>\n`).join('');\n\nconst htmlEmail = `\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Hóa Đơn Điện Tử - PREDA KICKS</title>\n</head>\n<body style=\"margin: 0; padding: 0; background-color: #0b0f19; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e2e8f0;\">\n  <table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"background-color: #0b0f19; padding: 30px 15px;\">\n    <tr>\n      <td align=\"center\">\n        <!-- Container Card -->\n        <table width=\"600\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"background: #131b2e; border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.6);\">\n          \n          <!-- Header Banner -->\n          <tr>\n            <td style=\"background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); padding: 30px 30px 25px 30px; text-align: center;\">\n              <h1 style=\"margin: 0 0 6px 0; color: #ffffff; font-size: 26px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;\">PREDA KICKS</h1>\n              <p style=\"margin: 0; color: #ffedd5; font-size: 13px; font-weight: 500;\">AUTHENTIC BASKETBALL SNEAKERS & CONCIERGE</p>\n              <div style=\"display: inline-block; margin-top: 15px; background: rgba(0,0,0,0.25); padding: 5px 16px; border-radius: 20px; color: #ffffff; font-size: 12px; font-weight: 600;\">\n                XÁC NHẬN ĐẶT HÀNG & HÓA ĐƠN ĐIỆN TỬ\n              </div>\n            </td>\n          </tr>\n\n          <!-- Greeting & Order Status -->\n          <tr>\n            <td style=\"padding: 30px 30px 20px 30px;\">\n              <p style=\"margin: 0 0 12px 0; font-size: 16px; color: #ffffff;\">\n                Chào <strong>${data.customerName}</strong>,\n              </p>\n              <p style=\"margin: 0; font-size: 14px; line-height: 1.6; color: #94a3b8;\">\n                Cảm ơn bạn đã tin tưởng lựa chọn PREDA KICKS! Hệ thống đã ghi nhận khoản thanh toán tiền cọc thành công qua cổng thanh toán tự động VietQR NAPAS 24/7. Đơn hàng của bạn đã được chuyển ngay tới kho điều phối bay Air.\n              </p>\n            </td>\n          </tr>\n\n          <!-- Order Summary Ticket -->\n          <tr>\n            <td style=\"padding: 0 30px 20px 30px;\">\n              <table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 20px;\">\n                <tr>\n                  <td style=\"padding-bottom: 12px; border-bottom: 1px solid #1e293b;\">\n                    <span style=\"color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 700;\">MÃ ĐƠN HÀNG</span>\n                    <div style=\"color: #f97316; font-size: 18px; font-weight: 800; font-family: monospace;\">#${data.orderCode}</div>\n                  </td>\n                  <td align=\"right\" style=\"padding-bottom: 12px; border-bottom: 1px solid #1e293b;\">\n                    <span style=\"color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 700;\">THỜI GIAN TT</span>\n                    <div style=\"color: #cbd5e1; font-size: 12px;\">${data.paidTime}</div>\n                  </td>\n                </tr>\n                <tr>\n                  <td colspan=\"2\" style=\"padding: 16px 0 12px 0;\">\n                    <div style=\"color: #ffffff; font-size: 16px; font-weight: 700; margin-bottom: 4px;\">${data.shoeName}</div>\n                    <div style=\"color: #38bdf8; font-size: 13px; font-weight: 600;\">Size: ${data.shoeSize}</div>\n                    <div style=\"color: #94a3b8; font-size: 12px; margin-top: 4px;\">${data.shoeHighlight}</div>\n                  </td>\n                </tr>\n                <tr>\n                  <td style=\"padding: 8px 0; color: #94a3b8; font-size: 13px;\">Giá niêm yết:</td>\n                  <td align=\"right\" style=\"color: #e2e8f0; font-size: 13px; font-weight: 600;\">${data.price}</td>\n                </tr>\n                <tr>\n                  <td style=\"padding: 8px 0; color: #22c55e; font-size: 13px; font-weight: 600;\">Đã thanh toán cọc (${data.depositRate}):</td>\n                  <td align=\"right\" style=\"color: #22c55e; font-size: 15px; font-weight: 700;\">${data.deposit} (Đã nhận)</td>\n                </tr>\n                <tr>\n                  <td style=\"padding: 8px 0 0 0; color: #f97316; font-size: 13px; font-weight: 600; border-top: 1px dashed #334155;\">Thanh toán khi nhận hàng (Đồng kiểm):</td>\n                  <td align=\"right\" style=\"padding: 8px 0 0 0; color: #f97316; font-size: 15px; font-weight: 800; border-top: 1px dashed #334155;\">${data.remaining}</td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n\n          <!-- Shipping Info -->\n          <tr>\n            <td style=\"padding: 0 30px 20px 30px;\">\n              <table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"background: #1a2234; border-radius: 8px; padding: 14px 18px;\">\n                <tr>\n                  <td style=\"color: #94a3b8; font-size: 12px;\">\n                    <p style=\"margin: 0 0 4px 0;\"><strong style=\"color: #e2e8f0;\">Địa chỉ nhận hàng:</strong> ${data.address}</p>\n                    <p style=\"margin: 0 0 4px 0;\"><strong style=\"color: #e2e8f0;\">Số điện thoại/Zalo:</strong> ${data.phone}</p>\n                    <p style=\"margin: 0;\"><strong style=\"color: #e2e8f0;\">Dự kiến về tay:</strong> <span style=\"color: #38bdf8; font-weight: 600;\">${data.eta}</span></p>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n\n          <!-- AI Sneaker Care Guide -->\n          <tr>\n            <td style=\"padding: 0 30px 25px 30px;\">\n              <div style=\"background: #1e1b4b; border: 1px solid #4338ca; border-radius: 12px; padding: 18px 20px;\">\n                <h3 style=\"margin: 0 0 10px 0; color: #a5b4fc; font-size: 14px; font-weight: 700; display: flex; align-items: center;\">\n                  🤖 CẨM NANG BẢO QUẢN RIÊNG CHO ĐÔI GIÀY CỦA BẠN (TỪ AI PREDA)\n                </h3>\n                <ul style=\"margin: 0; padding-left: 18px;\">\n                  ${careTipsHtml}\n                </ul>\n              </div>\n            </td>\n          </tr>\n\n          <!-- VIP Privileges Gift -->\n          <tr>\n            <td style=\"padding: 0 30px 30px 30px;\">\n              <div style=\"background: #0f172a; border-left: 4px solid #ea580c; border-radius: 0 8px 8px 0; padding: 12px 16px;\">\n                <p style=\"margin: 0; color: #e2e8f0; font-size: 12px; line-height: 1.5;\">\n                  🎁 <strong>Đặc quyền đi kèm đơn hàng:</strong> Đóng gói Double-box bảo vệ hộp giày nguyên vẹn 100% khi vận chuyển + Tặng kèm 01 đôi vớ bóng rổ dệt dày chính hãng PREDA KICKS.\n                </p>\n              </div>\n            </td>\n          </tr>\n\n          <!-- Footer Support -->\n          <tr>\n            <td style=\"background: #090d16; padding: 25px 30px; text-align: center; border-top: 1px solid #1e293b;\">\n              <p style=\"margin: 0 0 8px 0; color: #94a3b8; font-size: 12px;\">\n                Mọi thắc mắc về lộ trình bay Air hoặc đổi size, vui lòng liên hệ:\n              </p>\n              <p style=\"margin: 0; color: #cbd5e1; font-size: 13px; font-weight: 600;\">\n                Hotline / Zalo: <span style=\"color: #f97316;\">0833 050 777</span> • Fanpage: PREDA KICKS\n              </p>\n              <p style=\"margin: 12px 0 0 0; color: #475569; font-size: 11px;\">\n                © 2026 PREDA KICKS. All Rights Reserved.\n              </p>\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n`;\n\nreturn [{\n  json: {\n    ...data,\n    subject: `🏀 [PREDA KICKS] Xác Nhận Thanh Toán & Hóa Đơn Điện Tử Đơn #${data.orderCode}`,\n    htmlEmail\n  }\n}];"
+      },
+      "id": "node-build-html-invoice",
+      "name": "Thiết Kế Hóa Đơn Điện Tử HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.customerEmail }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.htmlEmail }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "node-send-email",
+      "name": "Gmail - Tự Động Gửi Hóa Đơn Cho Khách",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1080,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Thông báo xác nhận tới Admin cửa hàng\nconst res = $input.first().json;\n\nreturn [{\n  json: {\n    status: 'invoice_dispatched',\n    recipient: res.customerEmail,\n    orderCode: res.orderCode,\n    shoeName: res.shoeName,\n    depositReceived: res.deposit,\n    timestamp: new Date().toISOString(),\n    message: `Đã gửi hóa đơn điện tử cho ${res.customerName} (${res.customerEmail}) thành công!`\n  }\n}];"
+      },
+      "id": "node-notify-admin",
+      "name": "Ghi Nhận & Báo Cáo Hoàn Tất",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        300
+      ]
+    }
+  ],
+  "pinData": {
+    "node-webhook-paid": [
+      {
+        "orderCode": "PK-8921",
+        "customerName": "Hoàng Tuấn",
+        "customerEmail": "hoangtuan.basketball@gmail.com",
+        "phone": "0912345678",
+        "shoeName": "Anta KAI 1 'Artist on Court'",
+        "size": "42 EUR",
+        "priceDisplay": "2.850.000₫",
+        "depositDisplay": "855.000₫",
+        "depositRateDisplay": "30%",
+        "remainingDisplay": "1.995.000₫",
+        "address": "Số 12 phố Trần Phú, Ba Đình",
+        "city": "Hà Nội",
+        "etaString": "10 - 14 ngày (Bay Air nguyên hộp)"
+      }
+    ]
+  },
+  "connections": {
+    "Webhook - Nhận Đơn Đã Thanh Toán": {
+      "main": [
+        [
+          {
+            "node": "Chuẩn Hóa Thông Tin Đơn Hàng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chuẩn Hóa Thông Tin Đơn Hàng": {
+      "main": [
+        [
+          {
+            "node": "AI Concierge - Tạo Hướng Dẫn Bảo Quản Giày",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Concierge - Tạo Hướng Dẫn Bảo Quản Giày": {
+      "main": [
+        [
+          {
+            "node": "Thiết Kế Hóa Đơn Điện Tử HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thiết Kế Hóa Đơn Điện Tử HTML": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Tự Động Gửi Hóa Đơn Cho Khách",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Tự Động Gửi Hóa Đơn Cho Khách": {
+      "main": [
+        [
+          {
+            "node": "Ghi Nhận & Báo Cáo Hoàn Tất",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
+

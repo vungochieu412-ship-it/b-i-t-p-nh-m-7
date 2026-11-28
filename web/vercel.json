@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/favicon\\.ico", "dest": "/assets/favicon.svg" },
+    { "src": "/index\\.html", "status": 307, "headers": { "Location": "/" } },
+    { "src": "/", "dest": "/PREDA-KICKS-GUI-BAN-BE_3.html" }
+  ]
+}
