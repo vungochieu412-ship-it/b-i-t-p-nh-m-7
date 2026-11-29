@@ -116,30 +116,200 @@ function sendQuickPrompt(mountEl, promptText) {
     }, 45);
 }
 
-function mountQuickSuggestionChips(mountEl) {
-    const injectIfReady = () => {
-        const footer = mountEl.querySelector('.chat-footer');
-        if (!footer || footer.querySelector('.preda-chat-quick-chips')) return;
+function markLenisPrevent(el) {
+    if (!el) return;
+    el.setAttribute('data-lenis-prevent', '');
+    el.setAttribute('data-lenis-prevent-wheel', '');
+    el.setAttribute('data-lenis-prevent-touch', '');
+}
 
-        const bar = document.createElement('div');
-        bar.className = 'preda-chat-quick-chips';
-        bar.setAttribute('role', 'group');
-        bar.setAttribute('aria-label', 'Gợi ý câu hỏi nhanh');
+function closeChatWindow(mountEl) {
+    const chatWin = mountEl.querySelector('.chat-window');
+    const toggleBtn = mountEl.querySelector('.chat-window-toggle');
+    if (!chatWin || !toggleBtn) return;
+    const isVisible = window.getComputedStyle(chatWin).display !== 'none';
+    if (isVisible) {
+        toggleBtn.click();
+    }
+}
 
-        for (const item of QUICK_SUGGESTIONS) {
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'preda-chat-chip';
-            chip.textContent = item.label;
-            chip.addEventListener('click', () => sendQuickPrompt(mountEl, item.prompt));
-            bar.appendChild(chip);
+function enhanceChatUX(mountEl) {
+    markLenisPrevent(mountEl);
+
+    const bindAll = () => {
+        // 1. Bảo vệ vùng cuộn dọc đoạn chat khỏi Lenis Smooth Scroll
+        const chatWin = mountEl.querySelector('.chat-window');
+        const chatBody = mountEl.querySelector('.chat-body');
+        markLenisPrevent(chatWin);
+        markLenisPrevent(chatBody);
+
+        if (chatBody && !chatBody.dataset.predaScrollBound) {
+            chatBody.dataset.predaScrollBound = '1';
+            chatBody.addEventListener('wheel', (e) => {
+                e.stopPropagation();
+            }, { passive: true });
+            chatBody.addEventListener('touchmove', (e) => {
+                e.stopPropagation();
+            }, { passive: true });
         }
 
-        footer.prepend(bar);
+        // 2. Sửa nút X (.chat-close-button) — trong @n8n/chat@1.48.6 ChatWindow chưa đăng ký event 'close'
+        const closeBtn = mountEl.querySelector('.chat-close-button');
+        if (closeBtn && !closeBtn.dataset.predaCloseBound) {
+            closeBtn.dataset.predaCloseBound = '1';
+            closeBtn.setAttribute('type', 'button');
+            closeBtn.setAttribute('aria-label', 'Đóng khung chat');
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                closeChatWindow(mountEl);
+            });
+        }
+
+        // 3. Dải gợi ý tin nhắn kéo ngang mượt (nút < >, kéo chuột, lăn chuột ngang, vuốt tay & thanh trượt)
+        const footer = mountEl.querySelector('.chat-footer');
+        if (footer && !footer.querySelector('.preda-chat-quick-wrap')) {
+            const wrap = document.createElement('div');
+            wrap.className = 'preda-chat-quick-wrap';
+            markLenisPrevent(wrap);
+
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'preda-chat-chips-nav preda-chat-chips-nav--prev';
+            prevBtn.setAttribute('aria-label', 'Xem gợi ý phía trước');
+            prevBtn.innerHTML = '&#8249;';
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'preda-chat-chips-nav preda-chat-chips-nav--next';
+            nextBtn.setAttribute('aria-label', 'Xem thêm gợi ý phía sau');
+            nextBtn.innerHTML = '&#8250;';
+
+            const bar = document.createElement('div');
+            bar.className = 'preda-chat-quick-chips';
+            bar.setAttribute('role', 'group');
+            bar.setAttribute('aria-label', 'Gợi ý câu hỏi nhanh');
+            markLenisPrevent(bar);
+
+            let isPointerDown = false;
+            let dragged = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            for (const item of QUICK_SUGGESTIONS) {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'preda-chat-chip';
+                chip.textContent = item.label;
+                chip.addEventListener('click', (e) => {
+                    if (dragged) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        return;
+                    }
+                    sendQuickPrompt(mountEl, item.prompt);
+                });
+                bar.appendChild(chip);
+            }
+
+            const updateNavButtons = () => {
+                const maxScroll = Math.max(0, bar.scrollWidth - bar.clientWidth);
+                prevBtn.disabled = bar.scrollLeft <= 2;
+                nextBtn.disabled = maxScroll <= 2 || bar.scrollLeft >= maxScroll - 2;
+            };
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                bar.scrollBy({ left: -180, behavior: 'smooth' });
+            });
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                bar.scrollBy({ left: 180, behavior: 'smooth' });
+            });
+
+            // Lăn chuột trên dải gợi ý -> trượt ngang mượt sang trái/phải
+            bar.addEventListener('wheel', (e) => {
+                const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+                if (delta !== 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    bar.scrollLeft += delta;
+                    updateNavButtons();
+                }
+            }, { passive: false });
+
+            // Giữ chuột trái kéo ngang mượt trên máy tính (Click & Drag-to-Scroll)
+            bar.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                isPointerDown = true;
+                dragged = false;
+                startX = e.clientX;
+                startScrollLeft = bar.scrollLeft;
+                bar.classList.add('is-dragging');
+            });
+
+            const onMouseMove = (e) => {
+                if (!isPointerDown) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 5) {
+                    dragged = true;
+                }
+                if (dragged) {
+                    e.preventDefault();
+                    bar.scrollLeft = startScrollLeft - dx;
+                    updateNavButtons();
+                }
+            };
+
+            const onMouseUp = () => {
+                if (!isPointerDown) return;
+                isPointerDown = false;
+                bar.classList.remove('is-dragging');
+                setTimeout(() => { dragged = false; }, 60);
+            };
+
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
+
+            bar.addEventListener('scroll', updateNavButtons, { passive: true });
+            bar.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+
+            wrap.appendChild(prevBtn);
+            wrap.appendChild(bar);
+            wrap.appendChild(nextBtn);
+            footer.prepend(wrap);
+
+            requestAnimationFrame(updateNavButtons);
+            setTimeout(updateNavButtons, 250);
+            window.addEventListener('resize', updateNavButtons, { passive: true });
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(() => updateNavButtons());
+                ro.observe(bar);
+            }
+            const toggleBtn = mountEl.querySelector('.chat-window-toggle');
+            if (toggleBtn && !toggleBtn.dataset.predaChipsSync) {
+                toggleBtn.dataset.predaChipsSync = '1';
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(updateNavButtons, 60);
+                    setTimeout(updateNavButtons, 260);
+                });
+            }
+        }
     };
 
-    injectIfReady();
-    const observer = new MutationObserver(() => injectIfReady());
+    // Cho phép nhấn phím ESC để đóng khung chat khi đang thao tác trong chat
+    if (!mountEl.dataset.predaEscBound) {
+        mountEl.dataset.predaEscBound = '1';
+        mountEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                e.stopPropagation();
+                closeChatWindow(mountEl);
+            }
+        });
+    }
+
+    bindAll();
+    const observer = new MutationObserver(() => bindAll());
     observer.observe(mountEl, { childList: true, subtree: true });
 }
 
@@ -200,7 +370,7 @@ export async function initN8nChatWidget() {
         });
 
         window.__PREDA_N8N_CHAT_INSTANCE__ = instance;
-        mountQuickSuggestionChips(mountEl);
+        enhanceChatUX(mountEl);
         return instance;
     } catch (error) {
         console.error('[Preda Kicks AI] Không thể khởi tạo khung chat n8n:', error);

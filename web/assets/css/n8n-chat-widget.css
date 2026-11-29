@@ -140,15 +140,62 @@
 }
 
 #n8n-chat .chat-close-button {
-    color: rgba(255, 255, 255, 0.78);
-    padding: 4px;
-    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.88);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;
     transition: all 0.2s ease;
 }
 
 #n8n-chat .chat-close-button:hover {
     color: #ffffff;
-    background: rgba(255, 84, 20, 0.25);
+    background: rgba(255, 84, 20, 0.35);
+    transform: scale(1.06);
+}
+
+#n8n-chat .chat-close-button:active {
+    transform: scale(0.94);
+}
+
+/* Đảm bảo vùng hội thoại cuộn dọc độc lập, không bị giật hay kéo trôi trang chính */
+#n8n-chat .chat-layout {
+    overflow: hidden;
+}
+
+#n8n-chat .chat-layout .chat-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 18, 21, 0.28) transparent;
+}
+
+#n8n-chat .chat-layout .chat-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+#n8n-chat .chat-layout .chat-body::-webkit-scrollbar-track {
+    background: rgba(17, 18, 21, 0.04);
+    border-radius: 999px;
+}
+
+#n8n-chat .chat-layout .chat-body::-webkit-scrollbar-thumb {
+    background: rgba(17, 18, 21, 0.28);
+    border-radius: 999px;
+}
+
+#n8n-chat .chat-layout .chat-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 84, 20, 0.72);
 }
 
 #n8n-chat .chat-window-wrapper .chat-window-toggle {
@@ -241,20 +288,86 @@
     display: none;
 }
 
-/* Thanh gợi ý câu hỏi nhanh 1 chạm phía trên ô nhập chat */
-#n8n-chat .preda-chat-quick-chips {
+/* Thanh gợi ý câu hỏi nhanh 1 chạm phía trên ô nhập chat — hỗ trợ nút < >, kéo chuột & lăn chuột ngang */
+#n8n-chat .preda-chat-quick-wrap {
     display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 8px;
+}
+
+#n8n-chat .preda-chat-chips-nav {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 84, 20, 0.28);
+    background: #ffffff;
+    color: #c2410c;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 1px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+#n8n-chat .preda-chat-chips-nav:hover:not(:disabled) {
+    background: var(--accent-color, #ff5414);
+    border-color: var(--accent-color, #ff5414);
+    color: #ffffff;
+}
+
+#n8n-chat .preda-chat-chips-nav:disabled {
+    opacity: 0.32;
+    cursor: default;
+}
+
+#n8n-chat .preda-chat-quick-chips {
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
     overflow-x: auto;
-    padding: 0 2px 8px;
-    margin-bottom: 4px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    overflow-y: hidden;
+    padding: 2px 2px 6px;
+    cursor: grab;
+    user-select: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 84, 20, 0.45) rgba(17, 18, 21, 0.06);
+}
+
+#n8n-chat .preda-chat-quick-chips.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
 }
 
 #n8n-chat .preda-chat-quick-chips::-webkit-scrollbar {
-    display: none;
+    height: 5px;
+}
+
+#n8n-chat .preda-chat-quick-chips::-webkit-scrollbar-track {
+    background: rgba(17, 18, 21, 0.06);
+    border-radius: 999px;
+}
+
+#n8n-chat .preda-chat-quick-chips::-webkit-scrollbar-thumb {
+    background: rgba(255, 84, 20, 0.45);
+    border-radius: 999px;
+}
+
+#n8n-chat .preda-chat-quick-chips::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color, #ff5414);
 }
 
 #n8n-chat .preda-chat-chip {

@@ -17067,7 +17067,11 @@ function initLenisSmoothScroll() {
             duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             touchMultiplier: 1.5,
-            smoothWheel: true
+            smoothWheel: true,
+            prevent: (node) => Boolean(
+                node && typeof node.closest === 'function' &&
+                node.closest('#n8n-chat, .modal-overlay.active, .wishlist-drawer-overlay.active, [data-lenis-prevent]')
+            )
         });
 
         if (window.gsap && window.ScrollTrigger) {
@@ -23096,9 +23100,9 @@ function triggerBackgroundGoogleSheetSync() {
 
     <!-- N8N EMBEDDED AI CHATBOX (PREDA KICKS AI 🏀) -->
     <link rel="stylesheet" href="assets/vendor/n8n-chat/style.css?v=1.48.6">
-    <link rel="stylesheet" href="assets/css/n8n-chat-widget.css?v=20261129">
-    <div id="n8n-chat"></div>
-    <script type="module" src="assets/js/N8nChatWidget.js?v=20261129"></script>
+    <link rel="stylesheet" href="assets/css/n8n-chat-widget.css?v=20261129b">
+    <div id="n8n-chat" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch></div>
+    <script type="module" src="assets/js/N8nChatWidget.js?v=20261129b"></script>
     <script defer src="assets/js/preda-owner-guard.js?v=20261129"></script>
 
 </body>
