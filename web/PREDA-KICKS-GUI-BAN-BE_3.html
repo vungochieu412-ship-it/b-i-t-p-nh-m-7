@@ -1247,6 +1247,65 @@ button, input, select, textarea {
     transform: scale(1.1);
 }
 
+.drop-wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(17, 18, 21, 0.08);
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.drop-wishlist-btn:hover {
+    transform: scale(1.1);
+    color: #e11d48;
+    border-color: rgba(225, 29, 72, 0.35);
+}
+
+.drop-wishlist-btn.active-wishlist,
+.btn-card-action.active-wishlist {
+    color: #e11d48 !important;
+    background: #fff1f2 !important;
+    border-color: rgba(225, 29, 72, 0.4) !important;
+}
+
+.modal-wishlist-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--border-subtle);
+    background: #ffffff;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-wishlist-btn:hover {
+    border-color: rgba(225, 29, 72, 0.45);
+    color: #e11d48;
+}
+
+.modal-wishlist-btn.active-wishlist {
+    background: #fff1f2;
+    border-color: rgba(225, 29, 72, 0.45);
+    color: #e11d48;
+}
+
 .drop-info {
     margin-top: auto;
 }
@@ -8877,7 +8936,7 @@ html, body {
 }
 .pk-cm-scale {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
     gap: 6px;
 }
 .pk-cm {
@@ -12007,6 +12066,150 @@ html, body {
         transform: none;
     }
 }
+
+/* ---------- CUSTOMER RECENT ORDERS SECTION (#view-order) ---------- */
+.pk-recent-orders {
+    padding: 0 0 84px;
+    background: var(--bg-surface);
+}
+.pk-recent-orders[hidden] {
+    display: none !important;
+}
+.pk-recent-card {
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 24px 26px;
+    box-shadow: 0 14px 36px -16px rgba(17, 18, 21, 0.08);
+}
+.pk-recent-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 16px;
+}
+.pk-recent-list {
+    display: grid;
+    gap: 12px;
+}
+.pk-recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+}
+.pk-recent-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.pk-recent-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    object-fit: contain;
+    padding: 4px;
+    flex-shrink: 0;
+}
+.pk-recent-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pk-recent-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: #ffffff;
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.pk-recent-btn:hover {
+    border-color: var(--text-primary);
+}
+.pk-recent-btn--primary {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #ffffff;
+}
+.pk-recent-btn--primary:hover {
+    opacity: 0.92;
+    border-color: var(--accent-color);
+}
+
+/* ---------- PRINT STYLESHEET CHO HÓA ĐƠN ĐIỆN TỬ PDF ---------- */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+    html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .top-announcement,
+    #navbar,
+    .mobile-nav-overlay,
+    .spa-container,
+    .footer-main,
+    .mobile-sticky-bar,
+    #quickOrderModal,
+    #vietqrPaymentModal,
+    #wishlistDrawerOverlay,
+    #inventoryAdminModal,
+    #webStatsModal,
+    .floating-analytics-dock,
+    #predaHeatmapCanvas,
+    #predaHeatmapHUD,
+    #n8n-chat,
+    #toastPopup {
+        display: none !important;
+    }
+    #predaAIInvoiceModal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    #predaAIInvoiceModal > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+    }
+    #predaAIInvoiceModal button {
+        display: none !important;
+    }
+}
 </style>
 </head>
 <body data-theme="kai1">
@@ -12692,6 +12895,7 @@ html, body {
                         <span class="drop-court-tag"><i class="fas fa-road"></i> Sân Bê Tông OK</span>
                     </div>
                     <div class="drop-image-wrap">
+                        <button type="button" class="drop-wishlist-btn btn-card-action" data-wishlist-id="1" onclick="toggleWishlist(1, event)" aria-label="Lưu yêu thích Anta KAI 1" title="Lưu yêu thích"><i class="far fa-heart"></i></button>
                         <img src="assets/shoes/cutout/anta-kai-1-artist-on-court.webp" alt="Anta KAI 1" class="drop-img" loading="lazy" decoding="async">
                         <button class="drop-quick-add" onclick="openQuickOrder('Anta KAI 1 Artist on Court', '2,850,000₫', 'assets/shoes/anta-kai-1-artist-on-court.jpg', 'Anta', 1)" title="Xem chi tiết & chọn size">+</button>
                     </div>
@@ -12717,6 +12921,7 @@ html, body {
                         <span class="drop-court-tag"><i class="fas fa-shield-alt"></i> Đế TUFF RB Siêu Bền</span>
                     </div>
                     <div class="drop-image-wrap">
+                        <button type="button" class="drop-wishlist-btn btn-card-action" data-wishlist-id="2" onclick="toggleWishlist(2, event)" aria-label="Lưu yêu thích Wade All City 12" title="Lưu yêu thích"><i class="far fa-heart"></i></button>
                         <img src="assets/shoes/cutout/wade-all-city-12-announcement.webp" alt="Wade All City 12" class="drop-img" loading="lazy" decoding="async">
                         <button class="drop-quick-add" onclick="openQuickOrder('Li-Ning Wade All City 12 Announcement', '2,450,000₫', 'assets/shoes/wade-all-city-12-announcement.jpg', 'Li-Ning', 2)" title="Xem chi tiết & chọn size">+</button>
                     </div>
@@ -12742,6 +12947,7 @@ html, body {
                         <span class="drop-court-tag"><i class="fas fa-bolt"></i> Sàn Gỗ & Outdoor</span>
                     </div>
                     <div class="drop-image-wrap">
+                        <button type="button" class="drop-wishlist-btn btn-card-action" data-wishlist-id="3" onclick="toggleWishlist(3, event)" aria-label="Lưu yêu thích Wade 808 3 Ultra" title="Lưu yêu thích"><i class="far fa-heart"></i></button>
                         <img src="assets/shoes/cutout/wade-808-3-ultra.webp" alt="Wade 808 3 Ultra" class="drop-img" loading="lazy" decoding="async">
                         <button class="drop-quick-add" onclick="openQuickOrder('Li-Ning Wade 808 3 Ultra White Gold', '2,950,000₫', 'assets/shoes/cutout/wade-808-3-ultra.webp', 'Li-Ning', 3)" title="Xem chi tiết & chọn size">+</button>
                     </div>
@@ -12767,6 +12973,7 @@ html, body {
                         <span class="drop-court-tag"><i class="fas fa-crown"></i> Air Zoom Turbo</span>
                     </div>
                     <div class="drop-image-wrap">
+                        <button type="button" class="drop-wishlist-btn btn-card-action" data-wishlist-id="8" onclick="toggleWishlist(8, event)" aria-label="Lưu yêu thích Nike Kobe 5 Protro Bruce Lee" title="Lưu yêu thích"><i class="far fa-heart"></i></button>
                         <img src="assets/shoes/cutout/nike-kobe-5-protro-bruce-lee.webp" alt="Nike Kobe 5 Bruce Lee" class="drop-img" loading="lazy" decoding="async">
                         <button class="drop-quick-add" onclick="openQuickOrder('Nike Kobe 5 Protro Bruce Lee', '4,990,000₫', 'assets/shoes/cutout/nike-kobe-5-protro-bruce-lee.webp', 'Nike', 8)" title="Xem chi tiết & chọn size">+</button>
                     </div>
@@ -12826,7 +13033,7 @@ html, body {
                         <label class="pk-filter-label" for="playerSelect"><i class="fas fa-user" aria-hidden="true"></i> Cầu thủ thần tượng</label>
                         <select class="filter-select" id="playerSelect" onchange="applyDropdownFilter()">
                             <option value="all">Tất Cả Siêu Sao NBA</option>
-                            <option value="kyrie">Kyrie Irving (KAI 1, Shock Wave)</option>
+                            <option value="kyrie">Kyrie Irving (Anta KAI 1)</option>
                             <option value="wade">Dwyane Wade (All City 12, WOW 808, WOW 10)</option>
                             <option value="kobe">Kobe Bryant (Kobe 4, 5, 6, 8 Protro)</option>
                             <option value="reaves">Austin Reaves (Rigorer AR1)</option>
@@ -12834,8 +13041,11 @@ html, body {
                             <option value="lebron">LeBron James (LeBron 21, NXXT Gen)</option>
                             <option value="sabrina">Sabrina Ionescu (Sabrina 1, 2)</option>
                             <option value="ja">Ja Morant (Ja 1, Ja 2)</option>
+                            <option value="booker">Devin Booker (Nike Book 1)</option>
                             <option value="luka">Luka Dončić (Jordan Luka 2)</option>
                             <option value="tatum">Jayson Tatum (Tatum 1, 2)</option>
+                            <option value="lillard">Damian Lillard (Adidas Dame 8)</option>
+                            <option value="trae">Trae Young (Adidas Trae Young 3)</option>
                             <option value="curry">Stephen Curry (Curry Flow)</option>
                         </select>
                     </div>
@@ -13225,6 +13435,7 @@ html, body {
                         <fieldset class="pk-sizer-field">
                             <legend>Chiều dài bàn chân (cm)</legend>
                             <div class="pk-cm-scale">
+                                <label class="pk-cm"><input type="radio" name="pkFootCm" value="24.5"><span>24.5<small>EU 39</small></span></label>
                                 <label class="pk-cm"><input type="radio" name="pkFootCm" value="25.0"><span>25.0<small>EU 40</small></span></label>
                                 <label class="pk-cm"><input type="radio" name="pkFootCm" value="25.5"><span>25.5<small>EU 40.5</small></span></label>
                                 <label class="pk-cm"><input type="radio" name="pkFootCm" value="26.0"><span>26.0<small>EU 41</small></span></label>
@@ -13233,6 +13444,8 @@ html, body {
                                 <label class="pk-cm"><input type="radio" name="pkFootCm" value="27.5"><span>27.5<small>EU 43</small></span></label>
                                 <label class="pk-cm"><input type="radio" name="pkFootCm" value="28.0"><span>28.0<small>EU 44</small></span></label>
                                 <label class="pk-cm"><input type="radio" name="pkFootCm" value="28.5"><span>28.5<small>EU 44.5</small></span></label>
+                                <label class="pk-cm"><input type="radio" name="pkFootCm" value="29.0"><span>29.0<small>EU 45</small></span></label>
+                                <label class="pk-cm"><input type="radio" name="pkFootCm" value="29.5"><span>29.5<small>EU 46</small></span></label>
                             </div>
                         </fieldset>
 
@@ -13259,8 +13472,8 @@ html, body {
                         <p class="pk-visually-hidden" id="pkSizeLive" aria-live="polite"></p>
 
                         <div class="pk-sizer-foot">
-                            <p class="pk-sizer-note">Số đo tham khảo cho các size shop nhận order (EU 40 – 45). Mỗi hãng có thể lệch nửa size, nhắn shop để chốt theo đúng mẫu.</p>
-                            <a href="https://m.me/61578771075839" target="_blank" rel="noopener" class="pk-btn pk-btn--light"><i class="fab fa-facebook-messenger" aria-hidden="true"></i> Nhắn shop chốt size ↗</a>
+                            <p class="pk-sizer-note">Số đo chuẩn cho toàn bộ dải size shop nhận order (EU 39 – 46). Mỗi hãng có thể lệch nửa size, nhắn shop để chốt theo đúng mẫu.</p>
+                            <a href="https://m.me/61578771075839" target="_blank" rel="noopener noreferrer" class="pk-btn pk-btn--light"><i class="fab fa-facebook-messenger" aria-hidden="true"></i> Nhắn shop chốt size ↗</a>
                         </div>
                     </div>
                 </div>
@@ -13400,11 +13613,11 @@ html, body {
                             </fieldset>
                         </div>
                         <div class="rhf-wide-hint" id="calcWideHint">
-                            <i class="fas fa-info-circle" aria-hidden="true"></i> <strong>Chân bè hoặc mu dày:</strong> phiếu đơn tự cộng <strong>+0.5 size</strong> so với size bạn chọn để chạy nhảy không bị đau ngón.
+                            <i class="fas fa-info-circle" aria-hidden="true"></i> <strong>Chân bè hoặc mu dày:</strong> phiếu đơn tự nhích <strong>+1 nấc size EU chuẩn</strong> (tương đương +0.5 US) để chạy nhảy không bị kích ngón.
                         </div>
 
                         <fieldset class="rhf-form-group pk-calc-subset">
-                            <legend class="rhf-label"><span>Mức đặt cọc <span class="required-star" aria-hidden="true">*</span></span></legend>
+                            <legend class="rhf-label"><span>Mức đặt cọc / Thanh toán <span class="required-star" aria-hidden="true">*</span></span></legend>
                             <div class="pk-calc-deposit">
                                 <input type="radio" name="calcDeposit" id="calcDeposit30" value="0.3" checked onchange="onCalcDepositChange(this.value)">
                                 <label for="calcDeposit30">
@@ -13415,6 +13628,11 @@ html, body {
                                 <label for="calcDeposit50">
                                     <span class="pk-dep-top"><b>Cọc 50%</b><span class="pk-dep-amt" data-rate="0.5">1.425.000₫</span></span>
                                     <span class="pk-dep-desc">Freeship + tặng voucher 50k</span>
+                                </label>
+                                <input type="radio" name="calcDeposit" id="calcDeposit100" value="1" onchange="onCalcDepositChange(this.value)">
+                                <label for="calcDeposit100" style="grid-column: 1 / -1;">
+                                    <span class="pk-dep-top"><b>Thanh toán đủ 100%</b><span class="pk-dep-amt" data-rate="1">2.850.000₫</span></span>
+                                    <span class="pk-dep-desc">Thu hộ COD 0₫ • Ưu tiên xuất kho giao ngay + Freeship &amp; Tặng vớ dày + Voucher 50k</span>
                                 </label>
                             </div>
                         </fieldset>
@@ -13573,6 +13791,22 @@ html, body {
                         <p class="pk-calc-note">Gửi qua Zalo: phiếu được sao chép sẵn, mở chat 0833.050.777 rồi dán vào là xong.</p>
                     </div>
                 </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ĐƠN HÀNG VỪA TẠO TRÊN THIẾT BỊ CỦA KHÁCH (TỰ HIỆN KHI CÓ ĐƠN) -->
+    <section class="pk-recent-orders" id="customerRecentOrdersSection" hidden aria-labelledby="pkRecentOrdersTitle">
+        <div class="container">
+            <div class="pk-recent-card">
+                <div class="pk-recent-head">
+                    <div>
+                        <span class="pk-eyebrow">TRA CỨU NHANH TRÊN TRÌNH DUYỆT NÀY</span>
+                        <h3 id="pkRecentOrdersTitle" style="font-family: var(--font-heading); font-size: 19px; font-weight: 800; margin-top: 2px;">📦 Đơn Hàng Bạn Vừa Tạo Gần Đây</h3>
+                    </div>
+                    <span style="font-size: 12.5px; color: var(--text-secondary);">Lỡ đóng bảng QR? Bấm <strong>Quét lại QR</strong> hoặc <strong>Xem Hóa đơn</strong> bên dưới bất cứ lúc nào.</span>
+                </div>
+                <div class="pk-recent-list" id="customerRecentOrdersList"></div>
             </div>
         </div>
     </section>
@@ -13990,8 +14224,14 @@ html, body {
                     </div>
 
                     <div class="modal-header-row">
-                        <span class="modal-brand" id="modalBrand">BRAND</span>
-                        <span class="modal-status-pill" id="modalStatusPill">ORDER CHÍNH HÃNG</span>
+                        <span class="modal-brand" id="modalBrand">PREDA KICKS</span>
+                        <div style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="modal-wishlist-btn" id="modalWishlistBtn" onclick="toggleModalWishlist(event)" aria-pressed="false" title="Lưu vào danh sách yêu thích">
+                                <i class="far fa-heart" id="modalWishlistIcon"></i>
+                                <span id="modalWishlistText">Yêu thích</span>
+                            </button>
+                            <span class="modal-status-pill" id="modalStatusPill">ORDER CHÍNH HÃNG</span>
+                        </div>
                     </div>
 
                     <h3 class="modal-title" id="modalShoeTitle">Tên Giày Bóng Rổ</h3>
@@ -14091,12 +14331,15 @@ html, body {
                                 <tbody>
                                     <tr><td>24.5 cm</td><td>39</td><td>6.5</td><td>8.0</td></tr>
                                     <tr><td>25.0 cm</td><td>40</td><td>7.0</td><td>8.5</td></tr>
-                                    <tr><td>25.5 cm</td><td>40.5 / 41</td><td>7.5 - 8.0</td><td>9.0 - 9.5</td></tr>
+                                    <tr><td>25.5 cm</td><td>40.5</td><td>7.5</td><td>9.0</td></tr>
+                                    <tr><td>26.0 cm</td><td>41</td><td>8.0</td><td>9.5</td></tr>
                                     <tr style="background: rgba(var(--accent-rgb), 0.1); font-weight: 800;"><td>26.5 cm</td><td>42 (Phổ biến)</td><td>8.5</td><td>10.0</td></tr>
-                                    <tr><td>27.0 cm</td><td>42.5 / 43</td><td>9.0 - 9.5</td><td>10.5 - 11.0</td></tr>
+                                    <tr><td>27.0 cm</td><td>42.5</td><td>9.0</td><td>10.5</td></tr>
+                                    <tr><td>27.5 cm</td><td>43</td><td>9.5</td><td>11.0</td></tr>
                                     <tr><td>28.0 cm</td><td>44</td><td>10.0</td><td>11.5</td></tr>
-                                    <tr><td>28.5 cm</td><td>44.5 / 45</td><td>10.5 - 11.0</td><td>12.0</td></tr>
-                                    <tr><td>29.5 cm</td><td>46</td><td>12.0</td><td>13.0</td></tr>
+                                    <tr><td>28.5 cm</td><td>44.5</td><td>10.5</td><td>12.0</td></tr>
+                                    <tr><td>29.0 cm</td><td>45</td><td>11.0</td><td>12.5</td></tr>
+                                    <tr><td>29.5 cm</td><td>46</td><td>12.0</td><td>13.5</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -14143,10 +14386,10 @@ html, body {
                             </div>
                         </div>
 
-                        <!-- Chọn Mức cọc -->
+                        <!-- Chọn Mức cọc / Thanh toán -->
                         <div class="rhf-form-group">
                             <label class="rhf-label">
-                                <span>MỨC ĐẶT CỌC ORDER</span>
+                                <span>MỨC ĐẶT CỌC / THANH TOÁN</span>
                             </label>
                             <div class="rhf-segmented-group">
                                 <div class="rhf-segmented-option active" id="modalDepositOption30" onclick="setModalDepositRate(0.3)">
@@ -14156,6 +14399,10 @@ html, body {
                                 <div class="rhf-segmented-option" id="modalDepositOption50" onclick="setModalDepositRate(0.5)">
                                     <div class="rhf-segmented-title"><i class="fas fa-crown" style="color: #f59e0b;"></i> Cọc 50% VIP</div>
                                     <div class="rhf-segmented-desc">Freeship + Tặng Voucher 50k.</div>
+                                </div>
+                                <div class="rhf-segmented-option" id="modalDepositOption100" style="grid-column: 1 / -1;" onclick="setModalDepositRate(1)">
+                                    <div class="rhf-segmented-title"><i class="fas fa-bolt" style="color: #10b981;"></i> Thanh Toán Đủ 100% (COD = 0₫)</div>
+                                    <div class="rhf-segmented-desc">Ưu tiên xuất kho giao ngay + Freeship + Tặng Vớ &amp; Voucher 50k.</div>
                                 </div>
                             </div>
                         </div>
@@ -15489,7 +15736,7 @@ let KICKS_CATALOG = [
         "id": 17,
         "name": "Nike Book 1 'Mirage' (Devin Booker)",
         "brand": "nike",
-        "player": "all",
+        "player": "booker",
         "surface": "indoor",
         "priceVal": 3150000,
         "priceDisplay": "3,150,000₫",
@@ -15585,6 +15832,38 @@ let KICKS_CATALOG = [
         "description": "Trợ lực bật nhảy úp rổ bùng nổ và giữ ổn định cổ chân khi tiếp đất tốc độ cao. Trang bị túi Air Zoom mũi chân cùng phần đệm gót đúc nổi ôm sát mắt cá.",
         "desc": "Trợ lực bật nhảy úp rổ bùng nổ và giữ ổn định cổ chân khi tiếp đất tốc độ cao. Trang bị túi Air Zoom mũi chân cùng phần đệm gót đúc nổi ôm sát mắt cá.",
         "imgCut": "assets/shoes/cutout/nike-ja-2-nightmare.webp",
+        "galleryAngles": [
+            {
+                "src": "assets/shoes/cutout/nike-ja-2-nightmare.webp",
+                "label": "Góc Nghiêng 3/4 Studio"
+            },
+            {
+                "src": "assets/shoes/nike-ja-2-nightmare.png",
+                "label": "Mặt Ngoài Sân Đấu"
+            }
+        ],
+        "playstyles": [
+            "jump",
+            "speed"
+        ],
+        "courts": [
+            "outdoor",
+            "indoor"
+        ],
+        "positions": [
+            "guard"
+        ],
+        "wideFootFriendly": false,
+        "quizReason": "Túi Air Zoom mũi phản hồi lực bật nhảy cực bốc • Đai khóa cổ chân chắc chắn",
+        "model3d": "assets/models/shoe-18.glb"
+    },
+    {
+        "id": 19,
+        "name": "Nike Ja 1 'Zombie / Halloween'",
+        "brand": "nike",
+        "player": "ja",
+        "surface": "outdoor",
+        "priceVal": 2650000,
         "priceDisplay": "2,650,000₫",
         "priceOld": "3,100,000₫",
         "dropType": "deal",
@@ -16064,6 +16343,7 @@ let KICKS_CATALOG = [
         "id": 26,
         "name": "361° Big3 5.0 Quick Pro",
         "brand": "rigorer",
+        "brandDisplay": "361°",
         "player": "all",
         "surface": "outdoor",
         "priceVal": 2150000,
@@ -16124,7 +16404,7 @@ let KICKS_CATALOG = [
         "id": 27,
         "name": "Adidas Trae Young 3 'Arctic Fusion'",
         "brand": "adidas",
-        "player": "all",
+        "player": "trae",
         "surface": "indoor",
         "priceVal": 2390000,
         "priceDisplay": "2,390,000₫",
@@ -16184,7 +16464,7 @@ let KICKS_CATALOG = [
         "id": 28,
         "name": "Adidas Dame 8 Extply (Damian Lillard)",
         "brand": "adidas",
-        "player": "all",
+        "player": "lillard",
         "surface": "outdoor",
         "priceVal": 2290000,
         "priceDisplay": "2,290,000₫",
@@ -16413,15 +16693,6 @@ function setQuizAnswer(category, value, el) {
 
 function nextQuizStep(step) {
     quizState.currentStep = step;
-    if (window.PredaAnalytics) {
-        window.PredaAnalytics.track('quiz_complete', {
-            position: quizState.position,
-            playstyle: quizState.playstyle,
-            court: quizState.court,
-            is_wide_foot: (quizState.wideFoot === 'wide' || quizState.wideFoot === 'ultra-wide'),
-            recommended_count: (typeof scored !== 'undefined' ? scored.length : 3)
-        });
-    }
 
     document.querySelectorAll('.quiz-step-pane').forEach(p => p.classList.remove('active'));
     const pane = document.getElementById('quizStep' + step);
@@ -16492,6 +16763,25 @@ function computeQuizResults() {
     scored.sort((a, b) => b.score - a.score);
     const top3 = scored.slice(0, 3);
 
+    if (window.PredaAnalytics) {
+        window.PredaAnalytics.track('quiz_complete', {
+            position: quizState.position,
+            playstyle: quizState.playstyle,
+            court: quizState.court,
+            is_wide_foot: Boolean(quizState.wideFoot),
+            recommended_count: top3.length,
+            top_item: top3[0]?.shoe?.name || ''
+        });
+    }
+
+    const posLabels = { guard: 'Hậu vệ (PG/SG)', wing: 'Tiền đạo cánh (SF)', big: 'Trung phong (PF/C)', all: 'Linh hoạt mọi vị trí' };
+    const styleLabels = { speed: 'Tốc độ', jump: 'Bật nhảy', power: 'Tì đè', allround: 'Toàn năng' };
+    const courtLabels = { outdoor: 'Sân bê tông Outdoor', indoor: 'Sàn gỗ Indoor', both: 'Đa mặt sân' };
+    const summaryEl = document.getElementById('quizSummaryText');
+    if (summaryEl) {
+        summaryEl.innerHTML = `Hồ sơ của bạn: <strong>${posLabels[quizState.position] || 'Đa vị trí'}</strong> • <strong>${styleLabels[quizState.playstyle] || 'Toàn năng'}</strong> • <strong>${courtLabels[quizState.court] || 'Outdoor'}</strong> • <strong>${quizState.wideFoot ? 'Chân bè (Wide Foot)' : 'Chân chuẩn / thon'}</strong>.`;
+    }
+
     // Render results
     const grid = document.getElementById('quizResultsGrid');
     if (grid) {
@@ -16500,20 +16790,24 @@ function computeQuizResults() {
             const rankLabels = ['Top 1 Lựa Chọn', 'Top 2 Đề Xuất', 'Top 3 Đề Xuất'];
             const inv = shoe.inventory || {};
             const totalStock = shoe.totalStock !== undefined ? shoe.totalStock : Object.values(inv).reduce((a, b) => a + b, 0);
+            const isFav = WISHLIST.includes(shoe.id);
             const stockBadge = totalStock > 0 
                 ? '<span style="font-size: 11px; font-weight: 700; color: #10b981;"><i class="fas fa-check-circle"></i> Sẵn kho</span>'
                 : '<span style="font-size: 11px; font-weight: 700; color: #3b82f6;"><i class="fas fa-plane-departure"></i> Nhận cọc bay Air</span>';
 
             return `
-                <div class="quiz-result-card">
+                <div class="quiz-result-card" style="position: relative;">
                     <span class="quiz-rank-tag">${rankLabels[idx]}</span>
                     <span class="quiz-match-score"><i class="fas fa-check"></i> Khớp ${item.score}%</span>
 
-                    <div class="quiz-shoe-img-wrap">
+                    <div class="quiz-shoe-img-wrap" style="position: relative;">
+                        <button type="button" class="drop-wishlist-btn btn-card-action ${isFav ? 'active-wishlist' : ''}" data-wishlist-id="${shoe.id}" onclick="toggleWishlist(${shoe.id}, event)" aria-label="Lưu yêu thích ${escapeHtml(shoe.name)}" title="Lưu vào danh sách yêu thích">
+                            <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
                         <img src="${shoeSrc(shoe)}" alt="${escapeHtml(shoe.name)}" class="quiz-shoe-img" loading="lazy">
                     </div>
 
-                    <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">${shoe.brand}</div>
+                    <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">${getBrandDisplayLabel(shoe)}</div>
                     <h4 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2;">${escapeHtml(shoe.name)}</h4>
 
                     <div class="quiz-reason-pill">
@@ -16545,9 +16839,40 @@ function computeQuizResults() {
     }
 }
 
+function syncQuizCardsUI() {
+    document.querySelectorAll('#quizStep1 .quiz-option-card').forEach(c => {
+        const on = (c.getAttribute('onclick') || '').includes("'" + quizState.position + "'");
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#quizStep2 .quiz-option-card').forEach(c => {
+        const on = (c.getAttribute('onclick') || '').includes("'" + quizState.playstyle + "'");
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    const step3Groups = document.querySelectorAll('#quizStep3 .quiz-options-grid');
+    if (step3Groups[0]) {
+        step3Groups[0].querySelectorAll('.quiz-option-card').forEach(c => {
+            const on = (c.getAttribute('onclick') || '').includes("'" + quizState.court + "'");
+            c.classList.toggle('selected', on);
+            c.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+    }
+    if (step3Groups[1]) {
+        const isWide = Boolean(quizState.wideFoot);
+        step3Groups[1].querySelectorAll('.quiz-option-card').forEach(c => {
+            const oc = c.getAttribute('onclick') || '';
+            const on = isWide ? oc.includes('true') : oc.includes('false');
+            c.classList.toggle('selected', on);
+            c.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+    }
+}
+
 function resetQuiz() {
     const resPane = document.getElementById('quizResultsPane');
     if (resPane) resPane.classList.remove('active');
+    syncQuizCardsUI();
     nextQuizStep(1);
 }
 
@@ -16556,15 +16881,7 @@ function restoreSavedQuiz() {
         const saved = localStorage.getItem('preda_quiz_state');
         if (saved) {
             quizState = Object.assign(quizState, JSON.parse(saved));
-            // Apply selected visual classes
-            document.querySelectorAll('#quizStep1 .quiz-option-card').forEach(c => {
-                if (c.getAttribute('onclick')?.includes(quizState.position)) c.classList.add('selected');
-                else c.classList.remove('selected');
-            });
-            document.querySelectorAll('#quizStep2 .quiz-option-card').forEach(c => {
-                if (c.getAttribute('onclick')?.includes(quizState.playstyle)) c.classList.add('selected');
-                else c.classList.remove('selected');
-            });
+            syncQuizCardsUI();
         }
     } catch(e) {}
 }
@@ -16663,12 +16980,19 @@ function switchHeroColorwayWithGSAP(key) {
 
 function updateActiveColorwayButton(key) {
     document.querySelectorAll('.colorway-btn').forEach(btn => {
-        if (btn.getAttribute('data-color') === key) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
+        btn.classList.toggle('active', btn.getAttribute('data-color') === key);
     });
+    const idx = COLORWAY_KEYS.indexOf(key);
+    document.querySelectorAll('#heroIndicatorPills .indicator-pill').forEach((pill, pIdx) => {
+        const isCurrent = pIdx === idx;
+        pill.classList.toggle('active', isCurrent);
+        pill.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    });
+    const heroImg = document.getElementById('heroShoeImg');
+    const data = HERO_COLORWAYS[key];
+    if (heroImg && data) {
+        heroImg.alt = data.status ? data.status.replace(/^.*•\s*/, '') : data.titleAccent;
+    }
 }
 
 // 4-Layer Mouse Parallax on Desktop
@@ -16678,7 +17002,8 @@ function initHeroParallax() {
     if (!window.gsap) return;
 
     const heroSection = document.getElementById('home');
-    if (!heroSection) return;
+    if (!heroSection || heroSection.dataset.parallaxBound === '1') return;
+    heroSection.dataset.parallaxBound = '1';
 
     const layer1 = heroSection.querySelector('.hero-giant-heading');
     const layer2 = heroSection.querySelector('.hero-shoe-radial');
@@ -16732,8 +17057,9 @@ function initHeroParallax() {
     });
 }
 
-// Lenis Smooth Scroll
+// Lenis Smooth Scroll (Singleton — chống khởi tạo trùng lặp khi chuyển tab)
 function initLenisSmoothScroll() {
+    if (window.__lenis) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (typeof Lenis === 'undefined') return;
     try {
@@ -16848,10 +17174,15 @@ function renderKicksCatalog(items) {
             <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: #ffffff; border-radius: var(--radius-lg); border: 1.5px dashed var(--border-subtle);">
                 <div style="font-size: 40px; margin-bottom: 12px;">👟</div>
                 <h3 style="font-family: var(--font-heading); margin-bottom: 8px;">Không tìm thấy mẫu phù hợp!</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 20px;">Mẫu bạn đang tìm chưa có sẵn trong bộ lọc này. Hãy nhắn cho shop để check kho riêng nhé!</p>
-                <a href="https://m.me/61578771075839" target="_blank" class="btn-pill btn-pill-accent" rel="noopener noreferrer">
-                    Nhắn Shop Check Hàng Về ↗
-                </a>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Mẫu bạn đang tìm chưa khớp tổ hợp bộ lọc hiện tại. Bạn có thể xoá bộ lọc để xem lại kho hoặc nhắn shop check kho riêng!</p>
+                <div style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                    <button type="button" class="btn-pill btn-pill-outline" onclick="pkResetFilters()">
+                        <i class="fas fa-undo"></i> Xoá bộ lọc &amp; Xem lại 30 mẫu
+                    </button>
+                    <a href="https://m.me/61578771075839" target="_blank" class="btn-pill btn-pill-accent" rel="noopener noreferrer">
+                        Nhắn Shop Check Hàng Về ↗
+                    </a>
+                </div>
             </div>
         `;
         return;
@@ -16881,11 +17212,14 @@ function renderKicksCatalog(items) {
                     ${stockBadgeHtml}
                 </div>
                 <div class="drop-image-wrap">
-                    <img src="${shoeSrc(item)}" alt="${item.name}" class="drop-img" loading="lazy">
+                    <button type="button" class="drop-wishlist-btn btn-card-action ${WISHLIST.includes(item.id) ? 'active-wishlist' : ''}" data-wishlist-id="${item.id}" onclick="toggleWishlist(${item.id}, event)" aria-label="Lưu yêu thích ${escapeHtml(item.name)}" title="Lưu vào danh sách yêu thích">
+                        <i class="${WISHLIST.includes(item.id) ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                    <img src="${shoeSrc(item)}" alt="${escapeHtml(item.name)}" class="drop-img" loading="lazy">
                     <button class="drop-quick-add" onclick="openQuickOrder('${item.name.replace(/'/g, "\\'")}', '${item.priceDisplay}', '${item.img}', '${item.brand}', ${item.id})" title="Xem chi tiết & chọn size">+</button>
                 </div>
                 <div class="drop-info">
-                    <div class="drop-meta">${item.specs}</div>
+                    <div class="drop-meta">${getBrandDisplayLabel(item)} • ${item.specs}</div>
                     <h3 class="drop-name"><a href="javascript:void(0)" onclick="openQuickOrder('${item.name.replace(/'/g, "\\'")}', '${item.priceDisplay}', '${item.img}', '${item.brand}', ${item.id})">${item.name}</a></h3>
                     <div class="drop-price-row">
                         <span class="price-current">${item.priceDisplay}</span>
@@ -16994,38 +17328,100 @@ function generateOrderCode() {
     return `PK-${day}${month}-${rand}`;
 }
 
+const EU_SIZE_SCALE = ['39', '40', '40.5', '41', '42', '42.5', '43', '44', '44.5', '45', '46'];
+const EU_SIZE_CM_MAP = {
+    '39': '24.5 cm',
+    '40': '25.0 cm',
+    '40.5': '25.5 cm',
+    '41': '26.0 cm',
+    '42': '26.5 cm',
+    '42.5': '27.0 cm',
+    '43': '27.5 cm',
+    '44': '28.0 cm',
+    '44.5': '28.5 cm',
+    '45': '29.0 cm',
+    '46': '29.5 cm'
+};
+
+function getBrandDisplayLabel(shoeOrBrand, fallbackName = '') {
+    const rawBrand = typeof shoeOrBrand === 'object' && shoeOrBrand !== null
+        ? (shoeOrBrand.brandDisplay || shoeOrBrand.brand || '')
+        : String(shoeOrBrand || '');
+    const shoeName = typeof shoeOrBrand === 'object' && shoeOrBrand !== null
+        ? (shoeOrBrand.name || '')
+        : String(fallbackName || '');
+    if (/361°|\b361\b/i.test(shoeName) || rawBrand.toLowerCase() === '361') return '361°';
+    const map = {
+        anta: 'ANTA',
+        lining: 'LI-NING',
+        nike: 'NIKE',
+        jordan: 'JORDAN',
+        rigorer: 'RIGORER',
+        adidas: 'ADIDAS',
+        curry: 'UNDER ARMOUR • CURRY'
+    };
+    return map[rawBrand.toLowerCase()] || (rawBrand || 'PREDA KICKS').toUpperCase();
+}
+
+function stepUpEuSizeForWideFoot(sizeStr) {
+    const clean = String(sizeStr || '42').trim();
+    const idx = EU_SIZE_SCALE.indexOf(clean);
+    if (idx === -1) return { recommended: clean, maxedOut: false };
+    if (idx >= EU_SIZE_SCALE.length - 1) {
+        return { recommended: EU_SIZE_SCALE[EU_SIZE_SCALE.length - 1], maxedOut: true };
+    }
+    return { recommended: EU_SIZE_SCALE[idx + 1], maxedOut: false };
+}
+
 function calculateOrderDetails(shoe, size, footType, depositRate) {
     if (!shoe) return null;
     const basePrice = shoe.priceVal || 2850000;
-    const numSize = parseFloat(size) || 42;
-    const recommendedSize = footType === 'wide' ? (numSize + 0.5) : numSize;
-    const depositAmount = Math.round(basePrice * depositRate);
-    const remainingAmount = basePrice - depositAmount;
+    const cleanSize = String(size || '42').trim();
+    const bump = footType === 'wide' ? stepUpEuSizeForWideFoot(cleanSize) : { recommended: cleanSize, maxedOut: false };
+    const recommendedSize = bump.recommended;
+    const rate = Number.isFinite(depositRate) && depositRate > 0 ? depositRate : 0.3;
+    const depositAmount = Math.round(basePrice * rate);
+    const remainingAmount = Math.max(0, basePrice - depositAmount);
 
-    // Delivery calculation: 10 to 14 days
+    // Kiểm tra tồn kho sẵn cho đúng size chốt đơn
+    const inv = shoe.inventory || {};
+    const stockForRec = inv[recommendedSize] !== undefined ? Number(inv[recommendedSize]) : 0;
+
+    // Delivery calculation: sẵn kho 1–3 ngày, order bay Air 10–14 ngày
     const now = new Date();
     const startEta = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000);
     const endEta = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
     const formatDate = (date) => `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
-    const etaString = `${formatDate(startEta)} – ${formatDate(endEta)} (${now.getFullYear()})`;
+    const etaString = stockForRec > 0
+        ? `Sẵn kho VN • Giao nhanh 1–3 ngày`
+        : `${formatDate(startEta)} – ${formatDate(endEta)} (${now.getFullYear()})`;
+
+    const footTypeNote = footType === 'wide'
+        ? (bump.maxedOut
+            ? 'Chân bè (Trần size 46 • Shop tư vấn form rộng riêng)'
+            : `Chân bè (Nhích từ ${cleanSize} → ${recommendedSize} EU)`)
+        : 'Chân chuẩn / thon';
 
     return {
+        shoeId: shoe.id || 1,
         shoeName: shoe.name,
         shoeImg: shoeSrc(shoe),
-        brand: (shoe.brand || 'PREDA').toUpperCase(),
-        originalSize: size,
-        recommendedSize: recommendedSize.toString(),
-        footTypeNote: footType === 'wide' ? 'Chân bè (+0.5 size)' : 'Chân chuẩn / thon',
+        brand: getBrandDisplayLabel(shoe),
+        originalSize: cleanSize,
+        recommendedSize: String(recommendedSize),
+        footTypeNote,
         priceVal: basePrice,
         priceDisplay: basePrice.toLocaleString('vi-VN') + '₫',
-        depositRateDisplay: (depositRate * 100) + '%',
+        depositRate: rate,
+        depositRateDisplay: Math.round(rate * 100) + '%',
         depositAmount,
         depositDisplay: depositAmount.toLocaleString('vi-VN') + '₫',
         remainingAmount,
-        remainingDisplay: remainingAmount.toLocaleString('vi-VN') + '₫',
+        remainingDisplay: remainingAmount === 0 ? '0₫ (Đã thanh toán đủ 100%)' : (remainingAmount.toLocaleString('vi-VN') + '₫'),
         etaString,
+        inStockNow: stockForRec > 0,
         isFreeship: true,
-        gift: "01 Đôi vớ bóng rổ dệt dày + Double-Box"
+        gift: rate >= 0.5 ? "01 Đôi vớ dệt dày + Double-Box + Voucher 50K" : "01 Đôi vớ bóng rổ dệt dày + Double-Box"
     };
 }
 
@@ -17137,9 +17533,11 @@ function setModalDepositRate(rate, triggerUpdate = true) {
     modalFormState.depositRate = rate;
     const dep30 = document.getElementById('modalDepositOption30');
     const dep50 = document.getElementById('modalDepositOption50');
+    const dep100 = document.getElementById('modalDepositOption100');
 
     if (dep30) dep30.classList.toggle('active', rate === 0.3);
     if (dep50) dep50.classList.toggle('active', rate === 0.5);
+    if (dep100) dep100.classList.toggle('active', rate === 1);
 
     if (triggerUpdate) updateModalTicket();
 }
@@ -17288,28 +17686,22 @@ Ghi chú: ${modalFormState.note || 'Không có'}
         });
     }
 
+    const orderRecord = {
+        ...details,
+        orderCode: modalFormState.orderCode,
+        fullName: modalFormState.fullName,
+        email: modalFormState.email,
+        phone: modalFormState.phone,
+        city: modalFormState.city,
+        address: modalFormState.address,
+        note: modalFormState.note
+    };
+
     if (channel === 'vietqr') {
-        openVietQRPaymentModal({
-            ...details,
-            orderCode: modalFormState.orderCode,
-            fullName: modalFormState.fullName,
-            email: modalFormState.email,
-            phone: modalFormState.phone,
-            city: modalFormState.city,
-            address: modalFormState.address,
-            note: modalFormState.note
-        });
-        saveOrderToHistory({
-            ...details,
-            orderCode: modalFormState.orderCode,
-            fullName: modalFormState.fullName,
-            email: modalFormState.email,
-            phone: modalFormState.phone,
-            city: modalFormState.city,
-            address: modalFormState.address,
-            note: modalFormState.note,
-            channel: 'vietqr'
-        });
+        openVietQRPaymentModal(orderRecord);
+        saveOrderToHistory({ ...orderRecord, channel: 'vietqr' });
+        modalFormState.orderCode = generateOrderCode();
+        updateModalTicket();
         return;
     }
 
@@ -17323,10 +17715,16 @@ Ghi chú: ${modalFormState.note || 'Không có'}
     }
 
     if (channel === 'messenger') {
+        saveOrderToHistory({ ...orderRecord, channel: 'messenger', status: 'Đã gửi qua Messenger' });
+        modalFormState.orderCode = generateOrderCode();
+        updateModalTicket();
         showToast('🚀 Đang mở Messenger kết nối shop...');
         const url = `https://m.me/61578771075839?text=${encodeURIComponent(orderText)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
     } else if (channel === 'zalo') {
+        saveOrderToHistory({ ...orderRecord, channel: 'zalo', status: 'Đã gửi qua Zalo' });
+        modalFormState.orderCode = generateOrderCode();
+        updateModalTicket();
         navigator.clipboard.writeText(orderText).then(() => {
             showToast('✅ Đã sao chép đơn! Đang mở Zalo 0833.050.777...');
         });
@@ -17364,22 +17762,28 @@ function updateCalcSizeOptions(shoe) {
     if (!select || !shoe) return;
     const inv = shoe.inventory || {};
     const allowPreorder = (shoe.allowPreorder !== undefined) ? shoe.allowPreorder : true;
+    const prevSize = calcFormState.size || '42';
 
     select.innerHTML = SIZES_ORDER.map(sz => {
         const count = inv[sz] !== undefined ? inv[sz] : 0;
+        const cmNote = EU_SIZE_CM_MAP[sz] ? ` • ${EU_SIZE_CM_MAP[sz]}` : '';
         if (count > 0) {
-            return `<option value="${sz}">Size ${sz} (Còn ${count} đôi sẵn kho)</option>`;
+            return `<option value="${sz}">Size ${sz}${cmNote} (Còn ${count} đôi sẵn kho)</option>`;
         } else if (allowPreorder) {
-            return `<option value="${sz}">Size ${sz} (✈️ Nhận cọc bay Air 10-14 ngày)</option>`;
+            return `<option value="${sz}">Size ${sz}${cmNote} (✈️ Nhận cọc bay Air 10-14 ngày)</option>`;
         } else {
-            return `<option value="${sz}" disabled>Size ${sz} (Hết hàng - Tạm ngưng)</option>`;
+            return `<option value="${sz}" disabled>Size ${sz}${cmNote} (Hết hàng - Tạm ngưng)</option>`;
         }
     }).join('');
 
-    const firstSelectable = SIZES_ORDER.find(sz => ((inv[sz] || 0) > 0 || allowPreorder));
-    if (firstSelectable) {
-        select.value = firstSelectable;
-        calcFormState.size = firstSelectable;
+    const preferred = SIZES_ORDER.includes(prevSize) && (((inv[prevSize] || 0) > 0) || allowPreorder)
+        ? prevSize
+        : (SIZES_ORDER.includes('42') && (((inv['42'] || 0) > 0) || allowPreorder)
+            ? '42'
+            : SIZES_ORDER.find(sz => ((inv[sz] || 0) > 0 || allowPreorder)));
+    if (preferred) {
+        select.value = preferred;
+        calcFormState.size = preferred;
     }
 
     // Update banner
@@ -17409,7 +17813,7 @@ function initCalcOrder() {
     select.innerHTML = KICKS_CATALOG.map(k => {
         const total = k.totalStock || Object.values(k.inventory || {}).reduce((a, b) => a + b, 0);
         const tag = total > 0 ? `(Sẵn ${total} đôi)` : (k.allowPreorder ? `(Cọc Air)` : `(Hết)`);
-        return `<option value="${k.id}">[${k.brand.toUpperCase()}] ${k.name} - ${k.priceDisplay} ${tag}</option>`;
+        return `<option value="${k.id}">[${getBrandDisplayLabel(k)}] ${k.name} - ${k.priceDisplay} ${tag}</option>`;
     }).join('');
 
     calcFormState.shoe = KICKS_CATALOG[0];
@@ -17573,19 +17977,22 @@ SĐT/Zalo: ${calcFormState.phone}
 Ghi chú: ${calcFormState.note || 'Không có'}
 Ưu đãi: Freeship toàn quốc + 01 Đôi vớ bóng rổ dệt dày chính hãng.`;
 
+    const orderData = {
+        ...details,
+        orderCode: calcFormState.orderCode || generateOrderCode(),
+        fullName: calcFormState.fullName,
+        email: calcFormState.email,
+        phone: calcFormState.phone,
+        city: calcFormState.city,
+        address: calcFormState.address,
+        note: calcFormState.note
+    };
+
     if (channel === 'vietqr') {
-        const orderData = {
-            ...details,
-            orderCode: calcFormState.orderCode,
-            fullName: calcFormState.fullName,
-            email: calcFormState.email,
-            phone: calcFormState.phone,
-            city: calcFormState.city,
-            address: calcFormState.address,
-            note: calcFormState.note
-        };
         openVietQRPaymentModal(orderData);
         saveOrderToHistory({ ...orderData, channel: 'vietqr' });
+        calcFormState.orderCode = generateOrderCode();
+        updateCalcTicket();
         return;
     }
 
@@ -17599,10 +18006,16 @@ Ghi chú: ${calcFormState.note || 'Không có'}
     }
 
     if (channel === 'messenger') {
+        saveOrderToHistory({ ...orderData, channel: 'messenger', status: 'Đã gửi qua Messenger' });
+        calcFormState.orderCode = generateOrderCode();
+        updateCalcTicket();
         showToast('🚀 Đang mở Messenger kết nối shop...');
         const url = `https://m.me/61578771075839?text=${encodeURIComponent(orderText)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
     } else if (channel === 'zalo') {
+        saveOrderToHistory({ ...orderData, channel: 'zalo', status: 'Đã gửi qua Zalo' });
+        calcFormState.orderCode = generateOrderCode();
+        updateCalcTicket();
         navigator.clipboard.writeText(orderText).then(() => {
             showToast('✅ Đã sao chép đơn! Đang mở Zalo 0833.050.777...');
         });
@@ -17930,11 +18343,52 @@ function openQuickOrder(name, price, img, brand, id) {
     const colorwayEl = document.getElementById('modalColorwayText');
     if (colorwayEl) colorwayEl.textContent = colorwayName;
 
-    const modalBrand = document.getElementById('modalShoeBrand');
-    if (modalBrand) modalBrand.textContent = (shoe.brand || 'PREDA KICKS').toUpperCase();
+    const modalBrand = document.getElementById('modalBrand') || document.getElementById('modalShoeBrand');
+    if (modalBrand) modalBrand.textContent = getBrandDisplayLabel(shoe, brand);
+
+    const modalStatusPill = document.getElementById('modalStatusPill');
+    if (modalStatusPill) {
+        const invObj = shoe.inventory || {};
+        const totalAvail = shoe.totalStock !== undefined ? shoe.totalStock : Object.values(invObj).reduce((a, b) => a + b, 0);
+        const allowPre = shoe.allowPreorder !== undefined ? shoe.allowPreorder : true;
+        if (totalAvail > 0) {
+            modalStatusPill.textContent = `SẴN KHO (${totalAvail} ĐÔI)`;
+            modalStatusPill.style.background = '#059669';
+        } else if (allowPre) {
+            modalStatusPill.textContent = 'NHẬN CỌC BAY AIR';
+            modalStatusPill.style.background = '#2563eb';
+        } else {
+            modalStatusPill.textContent = 'TẠM HẾT HÀNG';
+            modalStatusPill.style.background = '#6b7280';
+        }
+    }
 
     const modalPrice = document.getElementById('modalShoePrice');
     if (modalPrice) modalPrice.textContent = shoe.priceDisplay;
+
+    const modalPriceOld = document.getElementById('modalShoePriceOld');
+    const modalDiscountBadge = document.getElementById('modalDiscountBadge');
+    const curVal = shoe.priceVal || parseInt((shoe.priceDisplay || '').toString().replace(/[^0-9]/g, ''), 10) || 0;
+    const oldVal = parseInt((shoe.priceOld || '').toString().replace(/[^0-9]/g, ''), 10) || 0;
+    if (modalPriceOld) {
+        modalPriceOld.textContent = (oldVal > curVal && shoe.priceOld) ? shoe.priceOld : '';
+        modalPriceOld.style.display = (oldVal > curVal && shoe.priceOld) ? '' : 'none';
+    }
+    if (modalDiscountBadge) {
+        if (oldVal > curVal && curVal > 0) {
+            const savedVal = oldVal - curVal;
+            const pctOff = Math.round((savedVal / oldVal) * 100);
+            modalDiscountBadge.textContent = `Tiết kiệm ${(savedVal / 1000).toLocaleString('vi-VN')}K (-${pctOff}%)`;
+            modalDiscountBadge.style.display = '';
+        } else {
+            modalDiscountBadge.textContent = '100% Authentic Bao Check';
+            modalDiscountBadge.style.display = '';
+        }
+    }
+
+    if (typeof syncModalWishlistBtn === 'function') {
+        syncModalWishlistBtn();
+    }
 
     const modalDesc = document.getElementById('modalShoeDesc');
     if (modalDesc) modalDesc.textContent = shoe.desc || shoe.description || 'Mẫu giày bóng rổ chính hãng hiệu suất cao.';
@@ -17969,9 +18423,9 @@ function openQuickOrder(name, price, img, brand, id) {
     updateSizeStockNotice(shoe, defaultSize);
     updateMessengerLink();
 
-    // 4. Populate 2D gallery (dùng Embla Gallery chuẩn nếu có để hoạt động mượt cả mũi tên, zoom & thumbnail)
-    if (typeof initModalEmblaGallery === 'function') {
-        initModalEmblaGallery(shoe);
+    // 4. Populate 2D gallery (dùng Embla Gallery chuẩn để hoạt động mượt cả mũi tên, vuốt cảm ứng, zoom & thumbnail)
+    if (typeof initModalGalleryEmbla === 'function') {
+        initModalGalleryEmbla(shoe);
     } else {
         const emblaContainer = document.getElementById('modalEmblaContainer');
         const thumbsContainer = document.getElementById('modalGalleryThumbs');
@@ -18005,7 +18459,7 @@ function openQuickOrder(name, price, img, brand, id) {
 }
 
 const MODAL_SIZES_LIST = ['39', '40', '40.5', '41', '42', '42.5', '43', '44', '44.5', '45', '46'];
-const SIZES_ORDER = ['40', '40.5', '41', '42', '42.5', '43', '44', '44.5', '45'];
+const SIZES_ORDER = ['39', '40', '40.5', '41', '42', '42.5', '43', '44', '44.5', '45', '46'];
 window.SIZES_ORDER = SIZES_ORDER;
 
 function renderModalSizePills(shoe) {
@@ -18174,13 +18628,32 @@ function updateMessengerLink() {
 window.selectSize = selectSize;
 window.updateMessengerLink = updateMessengerLink;
 
+const ACTIVE_OVERLAY_IDS = [
+    'quickOrderModal',
+    'vietqrPaymentModal',
+    'predaAIInvoiceModal',
+    'wishlistDrawerOverlay',
+    'mobileNavOverlay',
+    'inventoryAdminModal',
+    'webStatsModal'
+];
+
+function syncBodyScrollLock() {
+    const anyActive = ACTIVE_OVERLAY_IDS.some(id => {
+        const el = document.getElementById(id);
+        return el && el.classList.contains('active');
+    });
+    document.body.style.overflow = anyActive ? 'hidden' : '';
+}
+window.syncBodyScrollLock = syncBodyScrollLock;
+
 function closeQuickOrder() {
     if (window.Preda3DShowroom && typeof window.Preda3DShowroom.stopRenderLoop === 'function') {
         window.Preda3DShowroom.stopRenderLoop();
     }
     const modal = document.getElementById('quickOrderModal');
     if (modal) modal.classList.remove('active');
-    document.body.style.overflow = '';
+    syncBodyScrollLock();
 }
 
 function closeModalOnBackdrop(e) {
@@ -18370,6 +18843,26 @@ function toggleWishlist(shoeId, event) {
     updateWishlistUI();
 }
 
+function syncModalWishlistBtn() {
+    const btn = document.getElementById('modalWishlistBtn');
+    const icon = document.getElementById('modalWishlistIcon');
+    const txt = document.getElementById('modalWishlistText');
+    if (!btn || !currentModalShoe) return;
+    const isFav = WISHLIST.includes(currentModalShoe.id);
+    btn.classList.toggle('active-wishlist', isFav);
+    btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    if (icon) icon.className = isFav ? 'fas fa-heart' : 'far fa-heart';
+    if (txt) txt.textContent = isFav ? 'Đã lưu' : 'Yêu thích';
+}
+
+function toggleModalWishlist(event) {
+    if (!currentModalShoe) return;
+    toggleWishlist(currentModalShoe.id, event);
+    syncModalWishlistBtn();
+}
+window.syncModalWishlistBtn = syncModalWishlistBtn;
+window.toggleModalWishlist = toggleModalWishlist;
+
 function updateWishlistUI() {
     const count = WISHLIST.length;
     const badge = document.getElementById('wishlistHeaderBadge');
@@ -18378,18 +18871,24 @@ function updateWishlistUI() {
     if (drawerBadge) drawerBadge.textContent = count;
 
     document.querySelectorAll('.btn-card-action').forEach(btn => {
-            const idStr = btn.getAttribute('onclick').replace(/[^0-9]/g, '');
-            const id = parseInt(idStr, 10);
-            if (!isNaN(id)) {
-                const isFav = WISHLIST.includes(id);
-                btn.classList.toggle('active-wishlist', isFav);
-                const icon = btn.querySelector('i');
-                if (icon) {
-                    icon.className = isFav ? 'fas fa-heart' : 'far fa-heart';
-                }
+        const attrId = btn.getAttribute('data-wishlist-id');
+        let id = attrId ? parseInt(attrId, 10) : NaN;
+        if (isNaN(id)) {
+            const match = (btn.getAttribute('onclick') || '').match(/toggleWishlist\(\s*(\d+)/);
+            id = match ? parseInt(match[1], 10) : NaN;
+        }
+        if (!isNaN(id)) {
+            const isFav = WISHLIST.includes(id);
+            btn.classList.toggle('active-wishlist', isFav);
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.className = isFav ? 'fas fa-heart' : 'far fa-heart';
             }
+        }
     });
 
+    if (typeof syncHeroLoveUI === 'function') syncHeroLoveUI();
+    syncModalWishlistBtn();
     renderWishlistDrawerItems();
 }
 
@@ -18425,9 +18924,9 @@ function renderWishlistDrawerItems() {
             const inStock = shoe.status === 'in_stock';
             itemsHtml += `
                 <div class="wishlist-item-card">
-                    <img src="${shoeSrc(shoe)}" alt="${shoe.name}" class="wishlist-item-img">
+                    <img src="${shoeSrc(shoe)}" alt="${escapeHtml(shoe.name)}" class="wishlist-item-img">
                     <div class="wishlist-item-details">
-                        <div class="wishlist-item-brand">${(shoe.brand || 'PREDA').toUpperCase()}</div>
+                        <div class="wishlist-item-brand">${getBrandDisplayLabel(shoe)}</div>
                         <div class="wishlist-item-title">${shoe.name}</div>
                         <div class="wishlist-item-price-row">
                             <span class="wishlist-item-price">${shoe.priceDisplay}</span>
@@ -18539,6 +19038,7 @@ function toggleWishlistDrawer() {
     if (drawer.classList.contains('active')) {
         renderWishlistDrawerItems();
     }
+    syncBodyScrollLock();
 }
 
 function closeWishlistDrawer(e) {
@@ -18546,6 +19046,7 @@ function closeWishlistDrawer(e) {
     if (!drawer) return;
     if (!e || (e.target && e.target.id === 'wishlistDrawerOverlay')) {
         drawer.classList.remove('active');
+        syncBodyScrollLock();
     }
 }
 
@@ -18576,8 +19077,17 @@ function checkoutWishlistMessenger() {
 // ==========================================================================
 const VALID_VIEWS = ['home', 'kicks', 'quiz', 'order', 'community'];
 
-function navigateToView(viewId, event, targetAnchorId) {
+function navigateToView(viewId, event, targetAnchorId, options = {}) {
     if (event && event.preventDefault) event.preventDefault();
+
+    // Đóng các overlay điều hướng / sản phẩm đang mở để tránh kẹt giao diện hoặc kẹt cuộn trang
+    const mobileNav = document.getElementById('mobileNavOverlay');
+    if (mobileNav && mobileNav.classList.contains('active')) mobileNav.classList.remove('active');
+    const wishDrawer = document.getElementById('wishlistDrawerOverlay');
+    if (wishDrawer && wishDrawer.classList.contains('active')) wishDrawer.classList.remove('active');
+    const quickModal = document.getElementById('quickOrderModal');
+    if (quickModal && quickModal.classList.contains('active')) closeQuickOrder();
+    syncBodyScrollLock();
 
     // Chuẩn hóa nếu truyền anchor trực tiếp
     if (viewId === 'kicks-hub' || viewId === 'latest-drops') {
@@ -18608,7 +19118,7 @@ function navigateToView(viewId, event, targetAnchorId) {
 
     // 4. Đồng bộ URL Hash
     const desiredHash = targetAnchorId ? '#' + targetAnchorId : '#' + viewId;
-    if (window.location.hash !== desiredHash) {
+    if (!options.skipPushState && window.location.hash !== desiredHash) {
         history.pushState(null, '', desiredHash);
     }
 
@@ -18633,21 +19143,19 @@ function navigateToView(viewId, event, targetAnchorId) {
     trackPlausibleEvent('View_Change', { view: viewId });
     incrementLocalStat('pk_stat_pageviews');
 
-    // 7. Kích hoạt render tương ứng
+    // 7. Kích hoạt render tương ứng (không khởi tạo trùng lặp Lenis/Parallax)
     if (viewId === 'kicks') {
         renderKicksCatalog(KICKS_CATALOG);
-
-    // Initialize Master V3 Engines
-    applyShopConfig();
-    restoreSavedQuiz();
-    setTimeout(() => {
-        initHeroParallax();
-        initLenisSmoothScroll();
-        initCardTilt();
-    }, 150);
-
+        setTimeout(() => {
+            initCardTilt();
+        }, 100);
+    } else if (viewId === 'quiz') {
+        restoreSavedQuiz();
     } else if (viewId === 'order') {
         initCalcOrder();
+        if (typeof renderCustomerRecentOrders === 'function') {
+            renderCustomerRecentOrders();
+        }
     }
 }
 
@@ -18660,15 +19168,19 @@ function navigateToBrand(brand, event) {
     }, 150);
 }
 
-// Window Hash Navigation Listener
-window.addEventListener('hashchange', () => {
+// Window Hash & Browser Back/Forward (popstate) Navigation Listeners
+function handleLocationHashRoute() {
     const rawHash = window.location.hash.replace('#', '');
     if (rawHash === 'kicks-hub' || rawHash === 'latest-drops') {
-        navigateToView('kicks', null, rawHash);
+        navigateToView('kicks', null, rawHash, { skipPushState: true });
     } else if (VALID_VIEWS.includes(rawHash)) {
-        navigateToView(rawHash);
+        navigateToView(rawHash, null, null, { skipPushState: true });
+    } else if (!rawHash) {
+        navigateToView('home', null, null, { skipPushState: true });
     }
-});
+}
+window.addEventListener('hashchange', handleLocationHashRoute);
+window.addEventListener('popstate', handleLocationHashRoute);
 
 
 
@@ -19399,7 +19911,7 @@ function closeVietQRModal() {
     const modal = document.getElementById('vietqrPaymentModal');
     if (!modal) return;
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    syncBodyScrollLock();
 }
 
 function closeVietQRModalOnBackdrop(e) {
@@ -19445,15 +19957,33 @@ Sau khi chuyển, gửi ảnh biên lai cho Fanpage Preda Kicks để nhân viê
     });
 }
 
-function downloadVietQRImage() {
+async function downloadVietQRImage() {
     const qrImg = document.getElementById('vietqrImg');
     if (!qrImg || !qrImg.src) return;
-    const link = document.createElement('a');
-    link.href = qrImg.src;
-    link.download = `VietQR_PredaKicks_${currentActiveOrderTicket?.orderCode || 'Deposit'}.png`;
-    link.target = '_blank';
-    link.click();
-    showToast('📥 Đang tải ảnh mã VietQR...');
+    const filename = `VietQR_PredaKicks_${currentActiveOrderTicket?.orderCode || 'Deposit'}.png`;
+    showToast('📥 Đang tải ảnh mã VietQR về máy...');
+
+    try {
+        const res = await fetch(qrImg.src, { mode: 'cors' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+        showToast('✅ Đã tải ảnh mã VietQR (' + filename + ')!');
+    } catch {
+        const link = document.createElement('a');
+        link.href = qrImg.src;
+        link.download = filename;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.click();
+    }
 }
 
 function confirmVietQROrderMessenger() {
@@ -19608,7 +20138,7 @@ function closeAIInvoiceModal() {
     const modal = document.getElementById('predaAIInvoiceModal');
     if (!modal) return;
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    syncBodyScrollLock();
 }
 
 // INITIALIZE ON LOAD
@@ -19662,9 +20192,28 @@ document.addEventListener('DOMContentLoaded', () => {
         startHeroAutoPlay();
     }
 
-    // 6. Keyboard navigation (ArrowLeft & ArrowRight for hero slider)
+    // 5.5 Initialize Master V3 Engines once on page load
+    applyShopConfig();
+    restoreSavedQuiz();
+    setTimeout(() => {
+        initHeroParallax();
+        initLenisSmoothScroll();
+        initCardTilt();
+    }, 120);
+    if (typeof renderCustomerRecentOrders === 'function') {
+        renderCustomerRecentOrders();
+    }
+
+    // 6. Keyboard navigation (ArrowLeft & ArrowRight chỉ đổi Hero khi đang ở Trang Chủ và không mở Modal/Chat/Lightbox)
     window.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+        const homeView = document.getElementById('view-home');
+        if (!homeView || !homeView.classList.contains('active')) return;
+        const anyModalOpen = ACTIVE_OVERLAY_IDS.some(id => document.getElementById(id)?.classList.contains('active'))
+            || Boolean(document.querySelector('.pswp--open'))
+            || Boolean(e.target?.closest && e.target.closest('#n8n-chat'));
+        if (anyModalOpen) return;
         if (e.key === 'ArrowRight') {
             nextHeroColorway();
         } else if (e.key === 'ArrowLeft') {
@@ -20914,34 +21463,130 @@ setTimeout(() => {
 function saveOrderToHistory(orderData) {
     try {
         const history = JSON.parse(localStorage.getItem('preda_orders_history') || '[]');
+        const depAmount = orderData.depositAmount || orderData.depositVal || 0;
         const cleanOrder = {
             orderCode: orderData.orderCode || ('PK-' + Math.floor(1000 + Math.random() * 9000)),
             createdAt: new Date().toISOString(),
             formattedDate: new Date().toLocaleString('vi-VN'),
+            shoeId: orderData.shoeId || 1,
+            shoeImg: orderData.shoeImg || '',
             shoeName: orderData.shoeName || 'Giày bóng rổ order',
             recommendedSize: orderData.recommendedSize || '42',
+            footTypeNote: orderData.footTypeNote || 'Chân chuẩn / thon',
             fullName: orderData.fullName || 'Khách vãng lai',
+            email: orderData.email || '',
             phone: orderData.phone || '',
             city: orderData.city || '',
             address: orderData.address || '',
             note: orderData.note || '',
             priceDisplay: orderData.priceDisplay || '0₫',
+            depositRateDisplay: orderData.depositRateDisplay || '30%',
             depositDisplay: orderData.depositDisplay || '0₫',
-            depositVal: orderData.depositVal || 0,
+            depositAmount: depAmount,
+            depositVal: depAmount,
             remainingDisplay: orderData.remainingDisplay || '0₫',
+            etaString: orderData.etaString || '10–14 ngày (Bay Air)',
             channel: orderData.channel || 'vietqr',
-            status: 'Chờ đối soát chuyển khoản'
+            status: orderData.status || (orderData.channel === 'vietqr' ? 'Chờ đối soát chuyển khoản' : 'Đã tạo phiếu đặt hàng')
         };
 
+        const dupIdx = history.findIndex(h => h.orderCode === cleanOrder.orderCode);
+        if (dupIdx > -1) history.splice(dupIdx, 1);
         history.unshift(cleanOrder);
         if (history.length > 250) history.pop();
         localStorage.setItem('preda_orders_history', JSON.stringify(history));
         console.log('📦 [Backend Sync]: Saved order #' + cleanOrder.orderCode + ' to local history database.');
         renderAdminOrdersTable();
+        renderCustomerRecentOrders();
     } catch (e) {
         console.warn('Could not persist order:', e);
     }
 }
+
+function renderCustomerRecentOrders() {
+    const section = document.getElementById('customerRecentOrdersSection');
+    const listEl = document.getElementById('customerRecentOrdersList');
+    if (!section || !listEl) return;
+
+    const orders = getOrderHistory().slice(0, 5);
+    if (!orders.length) {
+        section.hidden = true;
+        listEl.innerHTML = '';
+        return;
+    }
+
+    section.hidden = false;
+    const channelLabelMap = { vietqr: 'VietQR NAPAS 24/7', messenger: 'Messenger', zalo: 'Zalo' };
+
+    listEl.innerHTML = orders.map(ord => {
+        const matchedShoe = (typeof KICKS_CATALOG !== 'undefined' ? KICKS_CATALOG : []).find(s => s.id === ord.shoeId || s.name === ord.shoeName);
+        const imgSrc = ord.shoeImg || (matchedShoe ? shoeSrc(matchedShoe) : 'assets/shoes/cutout/anta-kai-1-artist-on-court.webp');
+        const safeCode = escapeHtml(ord.orderCode);
+        return `
+            <div class="pk-recent-item">
+                <div class="pk-recent-meta">
+                    <img src="${imgSrc}" alt="${escapeHtml(ord.shoeName)}" class="pk-recent-thumb" loading="lazy">
+                    <div style="min-width: 0;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <strong style="font-family: var(--font-mono); color: var(--accent-color); font-size: 13.5px;">#${safeCode}</strong>
+                            <span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16,185,129,0.12); color: #059669;">${escapeHtml(channelLabelMap[ord.channel] || 'Đơn đặt hàng')}</span>
+                            <span style="font-size: 11.5px; color: var(--text-muted);">${escapeHtml(ord.formattedDate || '')}</span>
+                        </div>
+                        <div style="font-weight: 800; font-size: 14px; color: var(--text-primary); margin-top: 3px;">${escapeHtml(ord.shoeName)} • Size ${escapeHtml(ord.recommendedSize)} EUR</div>
+                        <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">
+                            Thanh toán cọc (${escapeHtml(ord.depositRateDisplay || '30%')}): <strong style="color: var(--text-primary);">${escapeHtml(ord.depositDisplay)}</strong> • Còn lại: ${escapeHtml(ord.remainingDisplay)}
+                        </div>
+                    </div>
+                </div>
+                <div class="pk-recent-actions">
+                    <button type="button" class="pk-recent-btn pk-recent-btn--primary" onclick="reopenCustomerOrderVietQR('${safeCode}')">
+                        <i class="fas fa-qrcode"></i> Quét lại QR
+                    </button>
+                    <button type="button" class="pk-recent-btn" onclick="reopenCustomerOrderInvoice('${safeCode}')">
+                        <i class="fas fa-file-invoice"></i> Xem / In Hóa đơn
+                    </button>
+                    <button type="button" class="pk-recent-btn" onclick="copyOrderDetails('${safeCode}')">
+                        <i class="far fa-copy"></i> Sao chép mã
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function reopenCustomerOrderVietQR(orderCode) {
+    const ord = getOrderHistory().find(o => o.orderCode === orderCode);
+    if (!ord) return;
+    openVietQRPaymentModal({
+        ...ord,
+        depositAmount: ord.depositAmount || ord.depositVal || parseInt(String(ord.depositDisplay || '').replace(/[^0-9]/g, ''), 10) || 0
+    });
+}
+
+function reopenCustomerOrderInvoice(orderCode) {
+    const ord = getOrderHistory().find(o => o.orderCode === orderCode);
+    if (!ord) return;
+    currentActiveOrderTicket = ord;
+    openAIInvoiceModal({
+        orderCode: ord.orderCode,
+        paidTime: ord.formattedDate || new Date().toLocaleString('vi-VN'),
+        fullName: ord.fullName,
+        email: ord.email || 'Chưa cung cấp email',
+        phone: ord.phone,
+        address: ord.address,
+        city: ord.city,
+        shoeName: ord.shoeName,
+        size: ord.recommendedSize + ' EUR',
+        etaString: ord.etaString || '10–14 ngày (Bay Air)',
+        priceDisplay: ord.priceDisplay,
+        depositDisplay: ord.depositDisplay,
+        remainingDisplay: ord.remainingDisplay,
+        careTips: getShoeCareTips(ord.shoeName)
+    });
+}
+window.renderCustomerRecentOrders = renderCustomerRecentOrders;
+window.reopenCustomerOrderVietQR = reopenCustomerOrderVietQR;
+window.reopenCustomerOrderInvoice = reopenCustomerOrderInvoice;
 
 function getOrderHistory() {
     try {
@@ -21049,6 +21694,7 @@ function clearOrderHistory() {
     if (confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử đơn hàng đã lưu trên trình duyệt?')) {
         localStorage.removeItem('preda_orders_history');
         renderAdminOrdersTable();
+        renderCustomerRecentOrders();
         showToast('Đã xóa toàn bộ lịch sử đơn hàng!');
     }
 }
@@ -22101,7 +22747,7 @@ function triggerBackgroundGoogleSheetSync() {
         // 29.0 cm / EU 45 chỉ dùng làm nấc nhích cho 28.5 cm.
         const sizer = document.getElementById('pkSizer');
         if (sizer) {
-            const SCALE = [['24.5', '39'], ['25.0', '40'], ['25.5', '40.5'], ['26.0', '41'], ['26.5', '42'], ['27.0', '42.5'], ['27.5', '43'], ['28.0', '44'], ['28.5', '44.5'], ['29.0', '45']];
+            const SCALE = [['24.5', '39'], ['25.0', '40'], ['25.5', '40.5'], ['26.0', '41'], ['26.5', '42'], ['27.0', '42.5'], ['27.5', '43'], ['28.0', '44'], ['28.5', '44.5'], ['29.0', '45'], ['29.5', '46']];
             const HEEL_X = 34, TOE_X = 442;
             const byId = id => document.getElementById(id);
 
@@ -22110,22 +22756,25 @@ function triggerBackgroundGoogleSheetSync() {
                 const wide = sizer.querySelector('input[name="pkFootShape"]:checked')?.value === 'wide';
                 const i = Math.max(0, SCALE.findIndex(row => row[0] === cm));
                 const base = SCALE[i][1];
+                const maxed = wide && i >= SCALE.length - 1;
                 const tight = wide ? SCALE[Math.min(i + 1, SCALE.length - 1)][1] : base;
 
                 byId('pkSizeBase').textContent = 'EU ' + base;
                 byId('pkSizeCm').textContent = 'Bàn chân ' + cm + ' cm';
-                byId('pkSizeTight').textContent = 'EU ' + tight;
+                byId('pkSizeTight').textContent = maxed ? 'EU 46+' : ('EU ' + tight);
                 byId('pkSizeComfy').textContent = 'EU ' + base;
                 byId('pkSizeTightRow').classList.toggle('is-bumped', wide);
-                byId('pkSizeTip').textContent = wide
-                    ? 'Chân bè: form ôm lên 1 nấc trong bảng (nửa size US), form thoải mái giữ đúng size.'
-                    : 'Form chân chuẩn: đi đúng size ở cả hai kiểu form.';
+                byId('pkSizeTip').textContent = maxed
+                    ? 'Chân bè 29.5 cm (EU 46): nhắn shop để check riêng các phối màu có size 46.5 – 47.'
+                    : (wide
+                        ? 'Chân bè: form ôm lên 1 nấc EU chuẩn (nửa size US), form thoải mái giữ đúng size.'
+                        : 'Form chân chuẩn: đi đúng size ở cả hai kiểu form.');
                 if (announce) {
                     byId('pkSizeLive').textContent = 'Bàn chân ' + cm + ' cm: size EU ' + base + '. Form ôm EU ' + tight + ', form thoải mái EU ' + base + '.';
                 }
 
-                // Bàn chân trên hình dài/ngắn theo số đo: 24.5 cm → 84%, 28.5 cm → 100%
-                const s = 0.84 + (parseFloat(cm) - 24.5) * 0.04;
+                // Bàn chân trên hình dài/ngắn theo số đo: 24.5 cm → 84%, 29.5 cm → 100%
+                const s = 0.84 + (parseFloat(cm) - 24.5) * 0.032;
                 byId('pkFootScale').style.transform = 'scaleX(' + s.toFixed(3) + ')';
                 byId('pkFootTip').style.transform = 'translateX(' + ((TOE_X - HEEL_X) * (s - 1)).toFixed(1) + 'px)';
                 byId('pkFootValue').textContent = cm + ' cm';
@@ -22262,6 +22911,13 @@ function triggerBackgroundGoogleSheetSync() {
         window.pkFilterPlayer = player => {
             const select = byId('playerSelect');
             if (!select || typeof applyDropdownFilter !== 'function') return;
+            // Nếu đang lọc theo hãng khác không chứa cầu thủ này thì tự động mở rộng về Tất Cả hãng
+            if (typeof currentActiveBrand !== 'undefined' && currentActiveBrand !== 'all') {
+                const hasMatch = catalog().some(item => item.brand === currentActiveBrand && (player === 'all' || item.player === player));
+                if (!hasMatch && typeof applyFilter === 'function') {
+                    applyFilter('brand', 'all', brandPill('all'));
+                }
+            }
             select.value = player;
             applyDropdownFilter();
             scrollToHub();
@@ -22440,10 +23096,10 @@ function triggerBackgroundGoogleSheetSync() {
 
     <!-- N8N EMBEDDED AI CHATBOX (PREDA KICKS AI 🏀) -->
     <link rel="stylesheet" href="assets/vendor/n8n-chat/style.css?v=1.48.6">
-    <link rel="stylesheet" href="assets/css/n8n-chat-widget.css?v=20261127">
+    <link rel="stylesheet" href="assets/css/n8n-chat-widget.css?v=20261129">
     <div id="n8n-chat"></div>
-    <script type="module" src="assets/js/N8nChatWidget.js?v=20261126"></script>
-    <script defer src="assets/js/preda-owner-guard.js?v=20261127"></script>
+    <script type="module" src="assets/js/N8nChatWidget.js?v=20261129"></script>
+    <script defer src="assets/js/preda-owner-guard.js?v=20261129"></script>
 
 </body>
 </html>

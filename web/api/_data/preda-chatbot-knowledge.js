@@ -608,18 +608,19 @@ export const PREDA_SHOE_CATALOG = [
   },
 ];
 
-// Bảng quy đổi chiều dài bàn chân (cm) -> Size giày bóng rổ EU / US
+// Bảng quy đổi chiều dài bàn chân (cm) -> Size giày bóng rổ EU / US (đồng bộ 100% với thước đo web EU 39–46)
 export const SIZE_CHART_CM = [
-  { minCm: 23.5, maxCm: 24.2, eu: '39', us: '6.5', wideEu: '40' },
-  { minCm: 24.3, maxCm: 25.0, eu: '40', us: '7', wideEu: '40.5 – 41' },
-  { minCm: 25.1, maxCm: 25.5, eu: '40.5', us: '7.5', wideEu: '41 – 42' },
-  { minCm: 25.6, maxCm: 26.0, eu: '41', us: '8', wideEu: '42' },
-  { minCm: 26.1, maxCm: 26.5, eu: '42', us: '8.5', wideEu: '42.5 – 43' },
-  { minCm: 26.6, maxCm: 27.0, eu: '42.5', us: '9', wideEu: '43' },
-  { minCm: 27.1, maxCm: 27.5, eu: '43', us: '9.5', wideEu: '44' },
-  { minCm: 27.6, maxCm: 28.2, eu: '44', us: '10', wideEu: '44.5 – 45' },
-  { minCm: 28.3, maxCm: 29.0, eu: '45', us: '11', wideEu: '46' },
-  { minCm: 29.1, maxCm: 30.2, eu: '46', us: '12', wideEu: '46.5 – 47' },
+  { minCm: 23.5, maxCm: 24.7, eu: '39', us: '6.5', wideEu: '40' },
+  { minCm: 24.8, maxCm: 25.2, eu: '40', us: '7.0', wideEu: '40.5' },
+  { minCm: 25.3, maxCm: 25.7, eu: '40.5', us: '7.5', wideEu: '41' },
+  { minCm: 25.8, maxCm: 26.2, eu: '41', us: '8.0', wideEu: '42' },
+  { minCm: 26.3, maxCm: 26.7, eu: '42', us: '8.5', wideEu: '42.5' },
+  { minCm: 26.8, maxCm: 27.2, eu: '42.5', us: '9.0', wideEu: '43' },
+  { minCm: 27.3, maxCm: 27.7, eu: '43', us: '9.5', wideEu: '44' },
+  { minCm: 27.8, maxCm: 28.2, eu: '44', us: '10.0', wideEu: '44.5' },
+  { minCm: 28.3, maxCm: 28.7, eu: '44.5', us: '10.5', wideEu: '45' },
+  { minCm: 28.8, maxCm: 29.2, eu: '45', us: '11.0', wideEu: '46' },
+  { minCm: 29.3, maxCm: 30.2, eu: '46', us: '12.0', wideEu: '46 (chân bè nhắn shop check size 47)' },
 ];
 
 // Bộ Intents đa biến thể (lấy cảm hứng từ GitHub E-Commerce & Vietnamese Chatbot intents.json)

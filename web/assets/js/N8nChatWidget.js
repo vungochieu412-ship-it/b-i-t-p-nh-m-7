@@ -86,6 +86,63 @@ async function loadCreateChat() {
     return cdnMod.createChat;
 }
 
+const QUICK_SUGGESTIONS = [
+    { label: '🧱 Giày cày sân bê tông', prompt: 'Tư vấn giày đánh sân bê tông outdoor bền tầm 2.5tr' },
+    { label: '📏 Tư vấn size chân bè', prompt: 'Chân dài 26.5cm bè ngang thì mang size mấy?' },
+    { label: '⚡ Giày hậu vệ PG/SG', prompt: 'Gợi ý top giày hậu vệ PG/SG bứt tốc đảo hướng' },
+    { label: '💳 Cọc & đổi size 7 ngày', prompt: 'Quy trình đặt cọc, thanh toán 100% và đổi size thế nào?' },
+];
+
+function sendQuickPrompt(mountEl, promptText) {
+    const textarea = mountEl.querySelector('.chat-inputs textarea, textarea');
+    if (!textarea) return;
+
+    const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+    if (nativeSetter) {
+        nativeSetter.call(textarea, promptText);
+    } else {
+        textarea.value = promptText;
+    }
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    textarea.focus();
+
+    setTimeout(() => {
+        const sendBtn = mountEl.querySelector('.chat-input-send-button, .chat-inputs button[type="submit"], .chat-inputs button:last-of-type');
+        if (sendBtn && !sendBtn.disabled) {
+            sendBtn.click();
+        } else {
+            textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+        }
+    }, 45);
+}
+
+function mountQuickSuggestionChips(mountEl) {
+    const injectIfReady = () => {
+        const footer = mountEl.querySelector('.chat-footer');
+        if (!footer || footer.querySelector('.preda-chat-quick-chips')) return;
+
+        const bar = document.createElement('div');
+        bar.className = 'preda-chat-quick-chips';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Gợi ý câu hỏi nhanh');
+
+        for (const item of QUICK_SUGGESTIONS) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'preda-chat-chip';
+            chip.textContent = item.label;
+            chip.addEventListener('click', () => sendQuickPrompt(mountEl, item.prompt));
+            bar.appendChild(chip);
+        }
+
+        footer.prepend(bar);
+    };
+
+    injectIfReady();
+    const observer = new MutationObserver(() => injectIfReady());
+    observer.observe(mountEl, { childList: true, subtree: true });
+}
+
 /**
  * Khởi tạo N8nChatWidget an toàn phía client (chống khởi tạo trùng lặp 2 khung chat).
  */
@@ -143,6 +200,7 @@ export async function initN8nChatWidget() {
         });
 
         window.__PREDA_N8N_CHAT_INSTANCE__ = instance;
+        mountQuickSuggestionChips(mountEl);
         return instance;
     } catch (error) {
         console.error('[Preda Kicks AI] Không thể khởi tạo khung chat n8n:', error);
