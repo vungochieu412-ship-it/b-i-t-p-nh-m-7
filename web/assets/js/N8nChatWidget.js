@@ -8,6 +8,8 @@
  * - Cách 2 (Dán trực tiếp trong code): Thay thế giá trị hằng số `FALLBACK_N8N_CHAT_URL` ngay dòng bên dưới.
  */
 
+import { trackOpenAiChatbot } from './analytics.js';
+
 export const FALLBACK_N8N_CHAT_URL = 'DÁN_CHAT_WEBHOOK_URL_N8N_VÀO_ĐÂY';
 
 const PLACEHOLDER_MARKER = 'DÁN_CHAT_WEBHOOK_URL_N8N_VÀO_ĐÂY';
@@ -164,6 +166,24 @@ function enhanceChatUX(mountEl) {
                 e.stopPropagation();
                 closeChatWindow(mountEl);
             });
+        }
+
+        // 2.5. Theo dõi sự kiện mở khung chat AI n8n cho GA4 (`open_ai_chatbot`)
+        // Dùng capture phase trên mountEl để đọc trạng thái đóng/mở TRƯỚC khi Vue handler của @n8n/chat toggle DOM
+        if (!mountEl.dataset.predaGaOpenBound) {
+            mountEl.dataset.predaGaOpenBound = '1';
+            mountEl.addEventListener('click', (e) => {
+                if (!e.target?.closest?.('.chat-window-toggle')) return;
+                const winBefore = mountEl.querySelector('.chat-window');
+                const wasClosed = !winBefore || window.getComputedStyle(winBefore).display === 'none';
+                setTimeout(() => {
+                    const winAfter = mountEl.querySelector('.chat-window');
+                    const isNowOpen = Boolean(winAfter && window.getComputedStyle(winAfter).display !== 'none');
+                    if (wasClosed && isNowOpen) {
+                        trackOpenAiChatbot({ trigger_source: 'n8n_chat_toggle' });
+                    }
+                }, 80);
+            }, { capture: true });
         }
 
         // 3. Dải gợi ý tin nhắn kéo ngang mượt (nút < >, kéo chuột, lăn chuột ngang, vuốt tay & thanh trượt)

@@ -219,6 +219,9 @@
         window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) };
     </script>
 
+    <!-- Google Analytics 4 (GA4) Async Loader & SPA Hash Route Tracker (chỉ kích hoạt khi NEXT_PUBLIC_GA_ID hợp lệ bắt đầu bằng G-) -->
+    <script type="module" src="assets/js/analytics.js?v=20261201"></script>
+
 
 
     <!-- PhotoSwipe 5 Core & Lightbox -->
@@ -13026,12 +13029,12 @@ html, body {
                 <div class="pk-filter-fields">
                     <div class="pk-filter-field" style="grid-column: 1 / -1;">
                         <label class="pk-filter-label" for="kicksSearchInput"><i class="fas fa-search" aria-hidden="true"></i> Tìm kiếm nhanh theo tên giày / cầu thủ / hãng</label>
-                        <input type="search" class="filter-select" id="kicksSearchInput" placeholder="Nhập tên mẫu giày cần tìm (VD: KAI 1, Kobe 6, Wade All City 12, Sabrina 2, LeBron...)" oninput="applyDropdownFilter()" autocomplete="off">
+                        <input type="search" class="filter-select" id="kicksSearchInput" placeholder="Nhập tên mẫu giày cần tìm (VD: KAI 1, Kobe 6, Wade All City 12, Sabrina 2, LeBron...)" oninput="applyDropdownFilter('search')" autocomplete="off">
                     </div>
 
                     <div class="pk-filter-field">
                         <label class="pk-filter-label" for="playerSelect"><i class="fas fa-user" aria-hidden="true"></i> Cầu thủ thần tượng</label>
-                        <select class="filter-select" id="playerSelect" onchange="applyDropdownFilter()">
+                        <select class="filter-select" id="playerSelect" onchange="applyDropdownFilter('player')">
                             <option value="all">Tất Cả Siêu Sao NBA</option>
                             <option value="kyrie">Kyrie Irving (Anta KAI 1)</option>
                             <option value="wade">Dwyane Wade (All City 12, WOW 808, WOW 10)</option>
@@ -13052,7 +13055,7 @@ html, body {
 
                     <div class="pk-filter-field">
                         <label class="pk-filter-label" for="courtSelect"><i class="fas fa-road" aria-hidden="true"></i> Mặt sân thi đấu</label>
-                        <select class="filter-select" id="courtSelect" onchange="applyDropdownFilter()">
+                        <select class="filter-select" id="courtSelect" onchange="applyDropdownFilter('court')">
                             <option value="all">Mọi Mặt Sân</option>
                             <option value="outdoor">Sân Bê Tông (Outdoor Cày Cuốc)</option>
                             <option value="indoor">Sân Gỗ / Cao Su (Indoor)</option>
@@ -13061,7 +13064,7 @@ html, body {
 
                     <div class="pk-filter-field">
                         <label class="pk-filter-label" for="priceSelect"><i class="fas fa-wallet" aria-hidden="true"></i> Mức giá</label>
-                        <select class="filter-select" id="priceSelect" onchange="applyDropdownFilter()">
+                        <select class="filter-select" id="priceSelect" onchange="applyDropdownFilter('price')">
                             <option value="all">Mọi Mức Giá</option>
                             <option value="under25">Dưới 2.500.000₫</option>
                             <option value="25to35">2.500.000₫ - 3.500.000₫</option>
@@ -13071,7 +13074,7 @@ html, body {
 
                     <div class="pk-filter-field">
                         <label class="pk-filter-label" for="dropTypeSelect"><i class="fas fa-box" aria-hidden="true"></i> Tình trạng hàng</label>
-                        <select class="filter-select" id="dropTypeSelect" onchange="applyDropdownFilter()">
+                        <select class="filter-select" id="dropTypeSelect" onchange="applyDropdownFilter('drop_type')">
                             <option value="all">Tất Cả Tình Trạng</option>
                             <option value="hot">Mẫu Bán Chạy (Hot)</option>
                             <option value="deal">Săn Sale Giá Tốt</option>
@@ -17243,7 +17246,9 @@ function renderKicksCatalog(items) {
 function _unused_oldRenderKicksCatalog() {
 }
 
-function applyFilter(type, value, btnElem) {
+let _gaSearchFilterTimer = null;
+
+function applyFilter(type, value, btnElem, options = {}) {
     if (type === 'brand') {
         currentActiveBrand = value;
         document.querySelectorAll('.filter-pill').forEach(btn => {
@@ -17254,7 +17259,7 @@ function applyFilter(type, value, btnElem) {
         });
         if (btnElem) btnElem.classList.add('active');
     }
-    applyDropdownFilter();
+    applyDropdownFilter(!options.silentAnalytics && type === 'brand' ? 'brand' : null);
 }
 
 function normalizeSearchText(str) {
@@ -17266,7 +17271,7 @@ function normalizeSearchText(str) {
         .trim();
 }
 
-function applyDropdownFilter() {
+function applyDropdownFilter(filterType) {
     const queryRaw = document.getElementById('kicksSearchInput')?.value || '';
     const queryNorm = normalizeSearchText(queryRaw);
     const playerVal = document.getElementById('playerSelect')?.value || 'all';
@@ -17297,6 +17302,40 @@ function applyDropdownFilter() {
     });
 
     renderKicksCatalog(filtered);
+
+    // GA4: Đo lường hành vi lọc sản phẩm giày (`select_shoe_filter`)
+    if (filterType && window.PredaGA4 && typeof window.PredaGA4.trackSelectShoeFilter === 'function') {
+        const valueMap = {
+            brand: currentActiveBrand,
+            player: playerVal,
+            court: courtVal,
+            price: priceVal,
+            drop_type: dropTypeVal,
+            search: queryRaw.trim(),
+            reset: 'all',
+        };
+        const payload = {
+            filter_type: filterType,
+            filter_value: valueMap[filterType] || 'all',
+            active_brand: currentActiveBrand,
+            active_player: playerVal,
+            active_court: courtVal,
+            active_price: priceVal,
+            active_drop_type: dropTypeVal,
+            search_query: queryRaw.trim() || undefined,
+            result_count: filtered.length,
+        };
+        if (filterType === 'search') {
+            clearTimeout(_gaSearchFilterTimer);
+            if (queryRaw.trim().length >= 2) {
+                _gaSearchFilterTimer = setTimeout(() => {
+                    window.PredaGA4.trackSelectShoeFilter(payload);
+                }, 450);
+            }
+        } else {
+            window.PredaGA4.trackSelectShoeFilter(payload);
+        }
+    }
 }
 
 // ==========================================================================
@@ -17475,6 +17514,20 @@ function switchModalTab(tab) {
                 item_name: currentModalShoe.name,
                 price: numPrice,
                 deposit_percent: modalFormState.depositRate || 30
+            });
+        }
+        if (window.PredaGA4 && currentModalShoe) {
+            const numPrice = currentModalShoe.priceVal || parseInt((currentModalShoe.priceDisplay || '').toString().replace(/[^0-9]/g, ''), 10) || 2850000;
+            const depPct = Math.round((modalFormState.depositRate || 0.3) * 100);
+            window.PredaGA4.trackBeginCheckout({
+                item_id: currentModalShoe.id,
+                item_name: currentModalShoe.name,
+                item_brand: getBrandDisplayLabel(currentModalShoe),
+                value: numPrice,
+                deposit_value: Math.round(numPrice * (modalFormState.depositRate || 0.3)),
+                deposit_percent: depPct,
+                size: modalFormState.size || currentSelectedSize,
+                checkout_source: 'quick_order_modal_tab',
             });
         }
         if (paneSpecs) paneSpecs.classList.remove('active');
@@ -17687,6 +17740,19 @@ Ghi chú: ${modalFormState.note || 'Không có'}
             deposit_percent: Math.round((modalFormState.depositRate || 0.3) * 100),
             channel: channel,
             currency: 'VND'
+        });
+    }
+    if (window.PredaGA4) {
+        const rawP = parseInt((details.priceDisplay || '').replace(/[^0-9]/g, ''), 10) || 2850000;
+        const depPct = Math.round((modalFormState.depositRate || 0.3) * 100);
+        window.PredaGA4.trackClickOrderCta({
+            cta_channel: channel === 'copy' ? 'copy_ticket' : channel,
+            cta_location: 'quick_order_modal',
+            cta_text: `Đặt hàng qua ${channel}`,
+            item_name: details.shoeName,
+            size: details.recommendedSize,
+            deposit_percent: depPct,
+            value: rawP,
         });
     }
 
@@ -17992,6 +18058,20 @@ Ghi chú: ${calcFormState.note || 'Không có'}
         address: calcFormState.address,
         note: calcFormState.note
     };
+
+    if (window.PredaGA4) {
+        const rawP = parseInt((details.priceDisplay || '').replace(/[^0-9]/g, ''), 10) || 2850000;
+        const depPct = Math.round((calcFormState.depositRate || 0.3) * 100);
+        window.PredaGA4.trackClickOrderCta({
+            cta_channel: channel === 'copy' ? 'copy_ticket' : channel,
+            cta_location: 'order_calculator_form',
+            cta_text: `Đặt hàng qua ${channel}`,
+            item_name: details.shoeName,
+            size: details.recommendedSize,
+            deposit_percent: depPct,
+            value: rawP,
+        });
+    }
 
     if (channel === 'vietqr') {
         openVietQRPaymentModal(orderData);
@@ -18320,6 +18400,12 @@ function openQuickOrder(name, price, img, brand, id) {
             item_brand: shoe.brand || brand || 'PREDA KICKS',
             price: numPrice,
             currency: 'VND'
+        });
+    }
+    if (window.PredaGA4 && typeof window.PredaGA4.trackViewItem === 'function') {
+        window.PredaGA4.trackViewItem({
+            ...shoe,
+            brandDisplay: getBrandDisplayLabel(shoe, brand),
         });
     }
 
@@ -18835,13 +18921,19 @@ function toggleWishlist(shoeId, event) {
     } else {
         WISHLIST.push(id);
         showToast('Đã thêm vào danh sách yêu thích');
+        const shoe = (typeof KICKS_CATALOG !== 'undefined' ? KICKS_CATALOG : []).find(k => k.id === id);
         if (window.PredaAnalytics) {
-            const shoe = (typeof KICKS_CATALOG !== 'undefined' ? KICKS_CATALOG : []).find(k => k.id === id);
             window.PredaAnalytics.track('add_to_wishlist', {
                 item_id: id,
                 item_name: shoe ? shoe.name : 'Giày bóng rổ',
                 action: 'add'
             });
+        }
+        if (window.PredaGA4 && typeof window.PredaGA4.trackAddToCart === 'function' && shoe) {
+            window.PredaGA4.trackAddToCart({
+                ...shoe,
+                brandDisplay: getBrandDisplayLabel(shoe),
+            }, { source: 'wishlist_cart' });
         }
     }
 
@@ -19006,6 +19098,15 @@ function checkoutWishlistVietQR() {
     // Nếu lưu nhiều đôi: Mở mẫu đầu tiên trong modal đặt đơn và thông báo
     const firstShoe = KICKS_CATALOG.find(k => k.id === WISHLIST[0]);
     if (firstShoe) {
+        if (window.PredaGA4) {
+            window.PredaGA4.trackClickOrderCta({
+                cta_channel: 'vietqr',
+                cta_location: 'wishlist_drawer',
+                cta_text: 'Đặt cọc VietQR từ Yêu thích',
+                item_name: firstShoe.name,
+                value: firstShoe.priceVal,
+            });
+        }
         toggleWishlistDrawer();
         openQuickOrder(firstShoe.name, firstShoe.priceDisplay, firstShoe.img, firstShoe.brand, firstShoe.id);
         setTimeout(() => {
@@ -19021,10 +19122,19 @@ function checkoutWishlistCalc() {
         showToast('Danh sách lưu đang trống!');
         return;
     }
+    const firstShoe = KICKS_CATALOG.find(k => k.id === WISHLIST[0]);
+    if (window.PredaGA4 && firstShoe) {
+        window.PredaGA4.trackClickOrderCta({
+            cta_channel: 'order_form',
+            cta_location: 'wishlist_drawer',
+            cta_text: 'Mở bảng tính cọc từ Yêu thích',
+            item_name: firstShoe.name,
+            value: firstShoe.priceVal,
+        });
+    }
     toggleWishlistDrawer();
     navigateToView('order');
 
-    const firstShoe = KICKS_CATALOG.find(k => k.id === WISHLIST[0]);
     if (firstShoe) {
         setTimeout(() => {
             const shoeSel = document.getElementById('calcShoeSelect');
@@ -19069,10 +19179,23 @@ function checkoutWishlistMessenger() {
         return;
     }
     const names = [];
+    let totalVal = 0;
     WISHLIST.forEach(id => {
         const shoe = KICKS_CATALOG.find(k => k.id === id);
-        if (shoe) names.push(shoe.name + ' (' + shoe.priceDisplay + ')');
+        if (shoe) {
+            names.push(shoe.name + ' (' + shoe.priceDisplay + ')');
+            totalVal += shoe.priceVal || 0;
+        }
     });
+    if (window.PredaGA4) {
+        window.PredaGA4.trackClickOrderCta({
+            cta_channel: 'messenger',
+            cta_location: 'wishlist_drawer',
+            cta_text: 'Gửi danh sách yêu thích qua Messenger',
+            item_name: names.slice(0, 3).join(', '),
+            value: totalVal,
+        });
+    }
     const msg = 'Chào Preda Kicks, mình muốn xin tư vấn và báo giá chi tiết cho các mẫu giày mình đã lưu:\n- ' + names.join('\n- ');
     navigator.clipboard?.writeText?.(msg).catch(() => {});
     const url = 'https://www.facebook.com/messages/t/1441859955670781?locale=vi_VN&text=' + encodeURIComponent(msg);
@@ -19841,6 +19964,18 @@ function openVietQRPaymentModal(orderData) {
     const modal = document.getElementById('vietqrPaymentModal');
     if (!modal) return;
 
+    if (window.PredaGA4 && typeof window.PredaGA4.trackBeginCheckout === 'function') {
+        window.PredaGA4.trackBeginCheckout({
+            item_id: orderData.orderCode,
+            item_name: orderData.shoeName,
+            value: orderData.priceVal || orderData.priceDisplay,
+            deposit_value: orderData.depositAmount || orderData.depositDisplay,
+            deposit_percent: parseInt(String(orderData.depositRateDisplay || '30').replace(/[^0-9]/g, ''), 10) || 30,
+            size: orderData.recommendedSize,
+            checkout_source: 'vietqr_payment_modal',
+        });
+    }
+
     const bankConfig = getBankConfig();
     const bankFullName = BANK_NAMES_MAP[bankConfig.bankId] || bankConfig.bankId;
 
@@ -20018,6 +20153,16 @@ Shop kiểm tra tài khoản ${bankConfig.bankId} và xác nhận đơn giúp m�
         shoe_name: ticket.shoeName,
         deposit_val: ticket.depositAmount || ticket.depositVal
     });
+    if (window.PredaGA4) {
+        window.PredaGA4.trackClickOrderCta({
+            cta_channel: 'messenger',
+            cta_location: 'vietqr_confirm_messenger',
+            cta_text: 'Xác nhận chuyển khoản VietQR qua Messenger',
+            item_name: ticket.shoeName,
+            size: ticket.recommendedSize,
+            value: ticket.depositAmount || ticket.depositDisplay,
+        });
+    }
 
     navigator.clipboard?.writeText?.(msg).catch(() => {});
     const url = `https://www.facebook.com/messages/t/1441859955670781?locale=vi_VN&text=${encodeURIComponent(msg)}`;
@@ -22923,18 +23068,25 @@ function triggerBackgroundGoogleSheetSync() {
             if (typeof currentActiveBrand !== 'undefined' && currentActiveBrand !== 'all') {
                 const hasMatch = catalog().some(item => item.brand === currentActiveBrand && (player === 'all' || item.player === player));
                 if (!hasMatch && typeof applyFilter === 'function') {
-                    applyFilter('brand', 'all', brandPill('all'));
+                    applyFilter('brand', 'all', brandPill('all'), { silentAnalytics: true });
                 }
             }
             select.value = player;
-            applyDropdownFilter();
+            applyDropdownFilter('player');
             scrollToHub();
         };
         window.pkResetFilters = () => {
             const searchEl = byId('kicksSearchInput');
             if (searchEl) searchEl.value = '';
             SELECTS.forEach(id => { if (byId(id)) byId(id).value = 'all'; });
-            if (typeof applyFilter === 'function') applyFilter('brand', 'all', brandPill('all'));
+            if (typeof applyFilter === 'function') applyFilter('brand', 'all', brandPill('all'), { silentAnalytics: true });
+            if (window.PredaGA4 && typeof window.PredaGA4.trackSelectShoeFilter === 'function') {
+                window.PredaGA4.trackSelectShoeFilter({
+                    filter_type: 'reset',
+                    filter_value: 'all',
+                    result_count: catalog().length,
+                });
+            }
             brandPill('all')?.focus();
         };
         if (typeof window.syncHeroLoveUI === 'function') {
@@ -23106,7 +23258,7 @@ function triggerBackgroundGoogleSheetSync() {
     <link rel="stylesheet" href="assets/vendor/n8n-chat/style.css?v=1.48.6">
     <link rel="stylesheet" href="assets/css/n8n-chat-widget.css?v=20261129b">
     <div id="n8n-chat" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch></div>
-    <script type="module" src="assets/js/N8nChatWidget.js?v=20261129b"></script>
+    <script type="module" src="assets/js/N8nChatWidget.js?v=20261201"></script>
     <script defer src="assets/js/preda-owner-guard.js?v=20261129"></script>
 
 </body>
