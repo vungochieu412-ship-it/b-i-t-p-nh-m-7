@@ -794,7 +794,7 @@ export const PREDA_INTENTS = [
       'facebook', 'fanpage', 'instagram', 'dia chi', 'cua hang', 'shop o dau', 'tu van truc tiep',
     ],
     responses: [
-      '📞 **Thông tin liên hệ trực tiếp Preda Kicks:**\n\n- **Hotline / Zalo chốt đơn nhanh:** `0833 050 777`\n- **Fanpage Facebook:** Preda Kicks (`m.me/61578771075839`)\n- **Instagram:** `@_.predator.kicks`\n\n👉 Bạn cũng có thể **để lại SĐT/Zalo ngay tại khung chat này** kèm tên mẫu giày + size, nhân viên Preda Kicks sẽ chủ động liên hệ kiểm tra kho và gửi ảnh thật cho bạn ngay!',
+      '📞 **Thông tin liên hệ trực tiếp Preda Kicks:**\n\n- **Hotline / Zalo chốt đơn nhanh:** `0833 050 777`\n- **Messenger Fanpage:** https://www.facebook.com/messages/t/1441859955670781?locale=vi_VN\n- **Instagram:** `@_.predator.kicks`\n\n👉 Bạn cũng có thể **để lại SĐT/Zalo ngay tại khung chat này** kèm tên mẫu giày + size, nhân viên Preda Kicks sẽ chủ động liên hệ kiểm tra kho và gửi ảnh thật cho bạn ngay!',
       'Dạ bạn cần gặp trực tiếp nhân viên **Preda Kicks** để check ảnh thật hoặc chốt đơn nhanh thì nhắn ngay:\n\n- **Zalo / Hotline:** **0833 050 777**\n- **Messenger Fanpage:** Preda Kicks\n\nHoặc bạn gõ SĐT/Zalo + mẫu giày đang quan tâm ở đây, tụi mình sẽ nhắn lại liền nhé! 🏀',
     ],
   },
