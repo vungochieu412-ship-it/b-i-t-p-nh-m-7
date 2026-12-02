@@ -1,8 +1,8 @@
 // Vercel Serverless Function: PREDA KICKS - Hybrid AI Chatbot Responder (Gemini API + 30-Shoe Knowledge + Rule Fallback)
 // Endpoint: POST /api/chat-demo
-// - Khi đã cấu hình `GEMINI_API_KEY` trên Vercel: Gọi trực tiếp Google Gemini (mặc định `gemini-2.5-flash`)
-//   kèm toàn bộ dữ liệu kho 30 đôi giày, bảng size EU 39-46, chính sách shop -> trả lời chuẩn cả câu hỏi
-//   trong shop lẫn mọi câu hỏi ngoài dữ liệu web giày (NBA, bóng rổ, kỹ thuật, đời sống, kiến thức chung...).
+// - Khi đã cấu hình `GEMINI_API_KEY` trên Vercel: Gọi trực tiếp Google Gemini (mặc định `gemini-3.5-flash`,
+//   dự phòng `gemini-3.5-flash-lite`, `gemini-flash-latest`) kèm toàn bộ dữ liệu kho 30 đôi giày,
+//   bảng size EU 39-46, chính sách shop -> trả lời chuẩn cả câu hỏi trong shop lẫn mọi câu hỏi ngoài lề.
 // - Khi chưa cấu hình key hoặc API bận/timeout: Tự động fallback về bộ quy tắc Multi-Intent 30 đôi giày.
 
 import {
@@ -12,7 +12,7 @@ import {
 } from './_data/preda-chatbot-knowledge.js';
 
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-const GEMINI_TIMEOUT_MS = 8500;
+const GEMINI_TIMEOUT_MS = 12000;
 const MAX_HISTORY_MESSAGES = 16;
 
 // Lưu ngữ cảnh hội thoại ngắn hạn theo sessionId (khi chạy trên Node/Serverless warm instance)
@@ -110,10 +110,10 @@ async function callGeminiResponder(userMessage, session) {
   const apiKey = resolveGeminiApiKey();
   if (!apiKey) return null;
 
-  const preferredModel = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
-  const candidateModels = [...new Set([preferredModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])];
+  const preferredModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash').trim();
+  const candidateModels = [...new Set([preferredModel, 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'])];
   const startedAt = Date.now();
-  const TOTAL_BUDGET_MS = 18000;
+  const TOTAL_BUDGET_MS = 24000;
 
   const recentHistory = Array.isArray(session.history) ? session.history.slice(-10) : [];
   const contents = [
@@ -128,7 +128,7 @@ async function callGeminiResponder(userMessage, session) {
     contents,
     generationConfig: {
       temperature: 0.7,
-      maxOutputTokens: 1024,
+      maxOutputTokens: 1200,
     },
   };
 
@@ -160,7 +160,7 @@ async function callGeminiResponder(userMessage, session) {
       const data = await res.json();
       const parts = data?.candidates?.[0]?.content?.parts;
       const text = Array.isArray(parts)
-        ? parts.map((p) => (typeof p?.text === 'string' ? p.text : '')).join('').trim()
+        ? parts.filter((p) => !p?.thought && typeof p?.text === 'string').map((p) => p.text).join('').trim()
         : '';
 
       if (text) {
