@@ -1,14 +1,19 @@
-// Vercel Serverless Function: PREDA KICKS - Multi-Intent Conversational AI Responder
+// Vercel Serverless Function: PREDA KICKS - Hybrid AI Chatbot Responder (Gemini API + 30-Shoe Knowledge + Rule Fallback)
 // Endpoint: POST /api/chat-demo
-// Xây dựng theo kiến trúc Multi-Intent + Session Memory + 30-Shoe Real Catalog
-// (biến tấu từ các bộ intents.json bán giày trên GitHub) để khung chat trả lời phong phú,
-// tự nhiên, đa biến thể trước khi bạn gắn Webhook AI Agent n8n + Gemini.
+// - Khi đã cấu hình `GEMINI_API_KEY` trên Vercel: Gọi trực tiếp Google Gemini (mặc định `gemini-2.5-flash`)
+//   kèm toàn bộ dữ liệu kho 30 đôi giày, bảng size EU 39-46, chính sách shop -> trả lời chuẩn cả câu hỏi
+//   trong shop lẫn mọi câu hỏi ngoài dữ liệu web giày (NBA, bóng rổ, kỹ thuật, đời sống, kiến thức chung...).
+// - Khi chưa cấu hình key hoặc API bận/timeout: Tự động fallback về bộ quy tắc Multi-Intent 30 đôi giày.
 
 import {
   PREDA_SHOE_CATALOG,
   SIZE_CHART_CM,
   PREDA_INTENTS,
 } from './_data/preda-chatbot-knowledge.js';
+
+const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
+const GEMINI_TIMEOUT_MS = 8500;
+const MAX_HISTORY_MESSAGES = 16;
 
 // Lưu ngữ cảnh hội thoại ngắn hạn theo sessionId (khi chạy trên Node/Serverless warm instance)
 const sessionStore = new Map();
@@ -28,11 +33,154 @@ function getSession(sessionId) {
       brand: null,
       turnCount: 0,
       lastVariants: {},
+      history: [],
     });
   }
   const s = sessionStore.get(key);
   s.turnCount += 1;
   return s;
+}
+
+function resolveGeminiApiKey() {
+  const raw = (
+    process.env.GEMINI_API_KEY ||
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    process.env.GOOGLE_API_KEY ||
+    ''
+  ).trim();
+
+  if (
+    !raw ||
+    raw.includes('DÁN_GEMINI_API_KEY') ||
+    raw.includes('YOUR_GEMINI_API_KEY') ||
+    /^AIzaSyX+$/i.test(raw)
+  ) {
+    return '';
+  }
+  return raw;
+}
+
+let cachedSystemInstruction = '';
+
+function buildShopSystemInstruction() {
+  if (cachedSystemInstruction) return cachedSystemInstruction;
+
+  const catalogLines = PREDA_SHOE_CATALOG.map((s) => {
+    const surfaceLabel = s.surface === 'outdoor' ? 'Outdoor/Indoor' : 'Indoor ưu tiên';
+    const wideLabel = s.wideFriendly ? 'Hợp chân bè' : 'Form ôm (chân bè +0.5 size)';
+    return `- #${s.id} ${s.name} | Hãng: ${s.brand.toUpperCase()} | Giá: ${s.priceDisplay} (gốc ${s.priceOld}) | Sân: ${surfaceLabel} (${s.courtTag}) | Đệm: ${s.cushion} | Bám: ${s.traction} | Form: ${wideLabel} | Vị trí: ${s.positionLabel} | Size sẵn: EU ${s.inStockSizes.join(', ')}`;
+  }).join('\n');
+
+  const sizeLines = SIZE_CHART_CM.map(
+    (r) => `- ${r.minCm}–${r.maxCm} cm => Chuẩn: EU ${r.eu} (US ${r.us}) | Chân bè: EU ${r.wideEu}`
+  ).join('\n');
+
+  cachedSystemInstruction = [
+    'Bạn là trợ lý AI chính thức của shop giày bóng rổ Preda Kicks (https://preda-kicks-gules.vercel.app), đồng thời là một trợ lý AI am hiểu sâu rộng về bóng rổ và kiến thức tổng quát.',
+    '',
+    'NGUYÊN TẮC TRẢ LỜI:',
+    '1. Khi khách hỏi về giày bóng rổ đang bán tại Preda Kicks, giá bán, tồn kho, quy đổi size, đặt cọc, vận chuyển, đổi trả hoặc liên hệ shop:',
+    '   - BẮT BUỘC dùng chính xác dữ liệu kho 30 đôi giày, bảng size và chính sách Preda Kicks bên dưới. KHÔNG tự bịa giá hoặc số lượng tồn kho.',
+    '   - Nếu khách hỏi một mẫu giày không nằm trong danh sách 30 đôi đang niêm yết trên web: vẫn giải thích trung thực kiến thức thực tế về đôi giày đó, đồng thời nêu rõ hiện shop chưa niêm yết giá sẵn trên web và gợi ý khách nhắn Fanpage/Zalo 0833.050.777 để check nhận order riêng.',
+    '2. Khi khách hỏi MỌI câu hỏi ngoài dữ liệu web giày (kiến thức bóng rổ, luật chơi, NBA, bài tập bật nhảy/thể lực, chấn thương thể thao, kiến thức phổ thông, học tập, công nghệ, đời sống, trò chuyện tự do...):',
+    '   - Trả lời ĐẦY ĐỦ, CHÍNH XÁC, TỰ NHIÊN và HỮU ÍCH. KHÔNG từ chối trả lời câu hỏi ngoài lề và KHÔNG ép khách quay lại mua giày một cách gượng gạo.',
+    '3. Phong cách & định dạng:',
+    '   - Trả lời bằng tiếng Việt tự nhiên (hoặc đúng ngôn ngữ khách đang hỏi), thân thiện, súc tích, dễ đọc.',
+    '   - Dùng Markdown gọn gàng (in đậm ý chính, gạch đầu dòng rõ ràng, chia đoạn ngắn).',
+    '',
+    'CHÍNH SÁCH & LIÊN HỆ PREDA KICKS:',
+    '- Cam kết 100% Authentic bao check trọn đời (đền 200% nếu phát hiện hàng giả).',
+    '- Thanh toán VietQR linh hoạt: Cọc 30%, Cọc 50%, hoặc Thanh toán 100% (COD = 0₫).',
+    '- Giao hàng: Hàng sẵn kho 1–3 ngày; Pre-order bay Air nguyên hộp 10–14 ngày; Freeship toàn quốc + đóng gói Double-box + tặng kèm 01 đôi vớ bóng rổ chính hãng.',
+    '- Đổi size miễn phí trong 7 ngày (giày còn nguyên tem, hộp, chưa sử dụng ra sân).',
+    '- Hotline / Zalo: 0833.050.777',
+    '- Fanpage / Messenger: https://www.facebook.com/messages/t/1441859955670781?locale=vi_VN',
+    '',
+    'BẢNG QUY ĐỔI SIZE CHÂN (CM -> EU / US):',
+    sizeLines,
+    '',
+    'KHO 30 MẪU GIÀY CHÍNH HÃNG TẠI PREDA KICKS:',
+    catalogLines,
+  ].join('\n');
+
+  return cachedSystemInstruction;
+}
+
+async function callGeminiResponder(userMessage, session) {
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) return null;
+
+  const preferredModel = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+  const candidateModels = [...new Set([preferredModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])];
+  const startedAt = Date.now();
+  const TOTAL_BUDGET_MS = 18000;
+
+  const recentHistory = Array.isArray(session.history) ? session.history.slice(-10) : [];
+  const contents = [
+    ...recentHistory,
+    { role: 'user', parts: [{ text: userMessage }] },
+  ];
+
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: buildShopSystemInstruction() }],
+    },
+    contents,
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 1024,
+    },
+  };
+
+  for (const model of candidateModels) {
+    const remainingBudget = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+    if (remainingBudget < 1500) break;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.min(GEMINI_TIMEOUT_MS, remainingBudget));
+
+    try {
+      const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+
+      if (!res.ok) {
+        // Nếu model không tồn tại hoặc quá tải thì thử model dự phòng kế tiếp
+        if ([404, 429, 500, 502, 503, 504].includes(res.status)) {
+          continue;
+        }
+        return null;
+      }
+
+      const data = await res.json();
+      const parts = data?.candidates?.[0]?.content?.parts;
+      const text = Array.isArray(parts)
+        ? parts.map((p) => (typeof p?.text === 'string' ? p.text : '')).join('').trim()
+        : '';
+
+      if (text) {
+        if (!Array.isArray(session.history)) session.history = [];
+        session.history.push(
+          { role: 'user', parts: [{ text: userMessage }] },
+          { role: 'model', parts: [{ text }] }
+        );
+        if (session.history.length > MAX_HISTORY_MESSAGES) {
+          session.history = session.history.slice(-MAX_HISTORY_MESSAGES);
+        }
+        return { text, model };
+      }
+    } catch {
+      clearTimeout(timer);
+      // Hết thời gian hoặc lỗi mạng -> thử model kế tiếp hoặc fallback rule engine
+    }
+  }
+
+  return null;
 }
 
 // Chuẩn hóa tiếng Việt không dấu để bắt chính xác cả có dấu lẫn không dấu
@@ -529,9 +677,19 @@ export default async function handler(req, res) {
   }
   body = body || {};
 
-  const chatInput = body.chatInput || body.message || '';
+  const chatInput = String(body.chatInput || body.message || '').trim();
   const sessionId = body.sessionId || 'default';
-  const output = buildPredaReply(chatInput, sessionId);
+  const session = getSession(sessionId);
 
+  if (chatInput) {
+    const geminiResult = await callGeminiResponder(chatInput, session);
+    if (geminiResult?.text) {
+      res.setHeader('X-Preda-Chat-Engine', `gemini:${geminiResult.model}`);
+      return res.status(200).json({ output: geminiResult.text });
+    }
+  }
+
+  const output = buildPredaReply(chatInput, sessionId);
+  res.setHeader('X-Preda-Chat-Engine', 'fallback-rules');
   return res.status(200).json({ output });
 }

@@ -380,10 +380,10 @@ export async function initN8nChatWidget() {
             i18n: {
                 en: {
                     title: 'Preda Kicks AI 🏀',
-                    subtitle: 'Tư vấn chọn giày, size & vị trí thi đấu 24/7',
+                    subtitle: 'Tư vấn giày bóng rổ & hỏi đáp AI 24/7',
                     footer: '',
                     getStarted: 'Bắt đầu trò chuyện',
-                    inputPlaceholder: 'Nhập câu hỏi về mẫu giày, size...',
+                    inputPlaceholder: 'Hỏi về mẫu giày, size hoặc bất kỳ câu hỏi nào...',
                     closeButtonTooltip: 'Đóng khung chat',
                 },
             },
