@@ -110,8 +110,8 @@ async function callGeminiResponder(userMessage, session) {
   const apiKey = resolveGeminiApiKey();
   if (!apiKey) return null;
 
-  const preferredModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash').trim();
-  const candidateModels = [...new Set([preferredModel, 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'])];
+  const preferredModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  const candidateModels = [...new Set([preferredModel, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'])];
   const startedAt = Date.now();
   const TOTAL_BUDGET_MS = 24000;
 
