@@ -4,7 +4,7 @@ Dự án xây dựng website thương mại điện tử bán giày bóng rổ *
 
 ## ✨ Tính năng chính
 - **Website bán hàng (`/web`):** Giao diện trưng bày sản phẩm, xem chi tiết và đặt hàng.
-- **AI Chatbot (`/agent`):** Tự động phản hồi khách hàng tốc độ cao sử dụng mô hình Gemini.
+- **AI Chatbot (`/agent`):**  Có 2 luồng trả lời: Tự động phản hồi khách hàng tốc độ cao sử dụng mô hình Gemini và 1 luồng tự động trả lời dựa trên các dữ liệu có sẵn ở website.
 - **Tự động hóa:** Quy trình xử lý dữ liệu và chăm sóc khách hàng tự động.
 
 ## 🛠️ Công nghệ sử dụng
