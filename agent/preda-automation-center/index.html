@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preda Kicks · Facebook Automation Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151e;color:#e7ebf0;font:15px system-ui,sans-serif}main{max-width:1560px;margin:auto;padding:28px clamp(14px,3vw,46px)}header,section,details{border-bottom:1px solid #344153;padding:14px 0 22px}h1{font-size:clamp(26px,4vw,44px);margin:4px 0 16px}h2{font-size:20px;margin:10px 0 15px}small,dt,#state{color:#bac5d3}button{background:#273346;color:white;border:0;border-radius:6px;padding:11px 16px;margin:3px;cursor:pointer;font-weight:600}#preview{background:#ffae67;color:#181b20}button:disabled{opacity:.48;cursor:default}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}dl div,.graph{background:#1a2331;border-radius:8px;padding:14px}dd{font-size:26px;font-weight:bold;margin:6px 0 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #303e50;white-space:nowrap}a{color:#ffb775}.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.barrow{display:grid;grid-template-columns:90px 1fr 80px;align-items:center;gap:8px;margin:8px 0}.barrow i{display:block;height:7px;background:#ffae67}.barrow b{display:block;height:5px;background:#82cacf}.barrow small{text-align:right}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}
+</style><main><header><small>PREDA KICKS</small><h1>Facebook Automation Center</h1>
+<button id="preview">Làm mới dữ liệu</button><button id="check">Kiểm tra kết nối</button><button id="history">Lần chạy gần nhất</button><p id="state" role="status"></p></header>
+<dl id="kpis"></dl><section><h2>Hiệu suất bài đăng</h2><p><small>Cam · Views &nbsp; / &nbsp; Xanh · Tương tác</small></p><div class="graphs"><div class="graph" id="daily"></div><div class="graph" id="formats"></div></div></section>
+<section><h2>Dữ liệu Facebook hiện tại</h2><div class="scroll" id="current"></div></section>
+<section><h2 id="planTitle">Thay đổi dự kiến trên Google Sheets</h2><div class="scroll" id="plan"></div><button id="write" disabled>Ghi bản đã xem trước</button></section>
+<details><summary>Nhật ký kỹ thuật · JSON</summary><pre id="out"></pre></details></main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('vi-VN'), pct=new Intl.NumberFormat('vi-VN',{style:'percent',maximumFractionDigits:2});
+const dateTime=value=>new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+const number=value=>value==null?'—':fmt.format(value);
+let previewId=null;
+function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node}
+function fbLink(url){
+ if(!/^https:\/\/(?:www\.|m\.)?facebook\.com\//i.test(url||''))return '—';
+ const a=element('a','Mở bài');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+}
+function table(id,headers,rows,empty){
+ const host=$(id);host.replaceChildren();
+ if(!rows.length){host.textContent=empty;return}
+ const t=document.createElement('table'),head=t.createTHead().insertRow();
+ headers.forEach(h=>head.append(element('th',h)));
+ const body=t.createTBody();
+ for(const values of rows){const row=body.insertRow();for(const v of values)row.insertCell().append(v??'—')}
+ host.append(t)
+}
+function sum(list,key){
+ const vals=list.map(x=>x[key]).filter(Number.isFinite);
+ return vals.length?vals.reduce((a,b)=>a+b,0):null
+}
+function chart(id,title,posts,key){
+ const host=$(id);host.replaceChildren(element('strong',title));
+ const groups=new Map();
+ for(const p of posts){if(!groups.has(p[key]))groups.set(p[key],[]);groups.get(p[key]).push(p)}
+ const series=[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([label,g])=>[label,sum(g,'views'),sum(g,'engagement')]);
+ const max=Math.max(1,...series.flatMap(x=>x.slice(1)));
+ for(const [label,v,e] of series){
+  const row=element('div','');row.className='barrow';const bars=element('span','');
+  for(const [tag,n] of [['i',v],['b',e]]){const bar=element(tag,'');bar.style.width=(100*(n??0)/max)+'%';bars.append(bar)}
+  row.append(element('span',label),bars,element('small',number(v)+' / '+number(e)));host.append(row)
+ }
+}
+function show(j){
+ if(j.error)throw Error(j.error);
+ $('out').textContent=JSON.stringify(j,(k,v)=>['source_row','preview_id'].includes(k)?undefined:v,2);
+ const results=j.results||[], posts=[], plan=[];
+ let errors=0,synced=0;
+ for(const r of results){
+  const m=r.metrics||{},c=r.current||{...m,date:r.date,format:r.kind==='reel'?'Reel':r.source_row?.[8],status:'Đã đăng',url:r.url,updated:j.time,rate:m.views&&m.engagement!=null?m.engagement/m.views:null};
+  const entries=Object.entries(r.changes||{});
+  let sync;
+  if(r.status==='FAILED'){sync='Lỗi';errors++}
+  else if(r.outcome==='WRITTEN'||(!entries.length&&r.status==='OK'&&!r.protected?.length)){sync='Đã đồng bộ';synced++}
+  else if(r.protected?.length)sync='Có ô công thức';
+  else sync=entries.length?'Chờ cập nhật':'Thiếu chỉ số';
+  posts.push({...c,sync});
+  for(const [col,value] of entries) plan.push([col+r.row,r.source_row?.[col.charCodeAt(0)-65]||'Trống',(col==='M'||col==='N')&&typeof value==='string'&&value.startsWith('https://')?fbLink(value):String(value),sync])
+ }
+ const unmatched=j.unmatched_posts||[];
+ for(const p of unmatched){posts.push({...p,sync:'Chưa ghép'});if(p.error)errors++}
+ posts.sort((a,b)=>b.date.localeCompare(a.date));
+ const paired=posts.filter(p=>Number.isFinite(p.views)&&Number.isFinite(p.engagement));
+ const denominator=sum(paired,'views');
+ const kpis=[['Tổng bài đăng',posts.length],['Tổng Views',number(sum(posts,'views'))],['Tổng tương tác',number(sum(posts,'engagement'))],['Engagement Rate',denominator?pct.format(sum(paired,'engagement')/denominator):'—'],['Đã đồng bộ',synced],['Bài chưa ghép',j.unmatched_posts?unmatched.length:'—'],['Số lỗi',errors]];
+ $('kpis').replaceChildren(...kpis.map(([k,v])=>{const d=element('div','');d.append(element('dt',k),element('dd',v));return d}));
+ chart('daily','Theo ngày đăng',posts,'date');chart('formats','Theo định dạng',posts,'format');
+ table('current',['Ngày đăng','Định dạng','Trạng thái','Facebook','Reach (Views)','Reactions','Comments','Shares','Tương tác','ER','Cập nhật (VN)','Đồng bộ'],posts.map(p=>[p.date,p.format,p.status,fbLink(p.url),...[p.views,p.reactions,p.comments,p.shares,p.engagement].map(number),p.rate==null?'—':pct.format(p.rate),dateTime(p.updated),p.sync]),'Chưa có bài trong báo cáo.');
+ $('planTitle').textContent=j.dry_run?'Thay đổi dự kiến trên Google Sheets':'Kết quả lần đồng bộ';
+ table('plan',['Ô','Giá trị trước','Giá trị cập nhật','Trạng thái'],plan,'Không có ô cần cập nhật.');
+ $('state').textContent=dateTime(j.time)+' · '+results.length+' bài đã ghép · '+(j.issues||[]).length+' dòng kế hoạch chưa ghép · '+plan.length+' ô '+(j.dry_run?'dự kiến':'trong báo cáo')+(j.unmatched_posts?'':' · Nhật ký chỉ gồm bài đã ghép');
+}
+async function load(mode){
+ if(mode==='write'&&!confirm('Ghi các ô trong bản xem trước vào Google Sheets?'))return;
+ const oldId=previewId;previewId=null;
+ const buttons=['preview','check','history','write'];buttons.forEach(id=>$(id).disabled=true);
+ $('state').textContent=mode==='refresh'?'Đang đọc Facebook và Google Sheets…':'Đang tải…';
+ try{
+  const path=mode==='history'?'/last':mode==='check'?'/check':'/run';
+  const options=mode==='history'?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Local-Key':'__NONCE__'},body:JSON.stringify({dry_run:mode!=='write',preview_id:oldId})};
+  const r=await fetch(path,options),j=await r.json();if(!r.ok||j.error)throw Error(j.error||r.status);
+  if(mode==='check'){$('out').textContent=JSON.stringify(j,null,2);$('state').textContent='Facebook '+(j.facebook.ok?'OK':'lỗi')+' · Google '+(j.google.ok?'OK':'lỗi')}
+  else{show(j);if(mode==='refresh')previewId=j.preview_id||null}
+ }catch(e){$('state').textContent='Lỗi: '+e.message}
+ finally{buttons.forEach(id=>$(id).disabled=false);$('write').disabled=!previewId}
+}
+$('preview').onclick=()=>load('refresh');$('history').onclick=()=>load('history');$('write').onclick=()=>load('write');$('check').onclick=()=>load('check');
+load(location.hash==='#last'?'history':'refresh');
+</script></html>
