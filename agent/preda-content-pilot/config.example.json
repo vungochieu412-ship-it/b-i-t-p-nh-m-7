@@ -1,0 +1,19 @@
+{
+  "mode": "demo",
+  "pageName": "Preda Kicks",
+  "pageId": "61596037210771",
+  "graphVersion": "v27.0",
+  "model": "gpt-6.2-sol",
+  "audience": "Người chơi bóng rổ 22–30 tuổi",
+  "tone": "Tiếng Việt tự nhiên, hữu ích, ngắn gọn",
+  "allowedDomains": [],
+  "minSources": 2,
+  "autoApprove": false,
+  "publishingEnabled": false,
+  "openaiApiKey": "",
+  "facebookPageToken": "",
+  "googleServiceAccount": "",
+  "sheetAutoSync": false,
+  "postTime": "20:00",
+  "reelTime": "20:30"
+}
